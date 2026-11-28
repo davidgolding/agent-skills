@@ -37,6 +37,7 @@ Then install any skill:
 /plugin install language-tutor --marketplace davidgolding/agent-skills
 /plugin install lit-review-compiler --marketplace davidgolding/agent-skills
 /plugin install meal-planner --marketplace davidgolding/agent-skills
+/plugin install musicologist --marketplace davidgolding/agent-skills
 /plugin install obsidian-assistant --marketplace davidgolding/agent-skills
 /plugin install obsidian-navigator --marketplace davidgolding/agent-skills
 /plugin install personal-trainer --marketplace davidgolding/agent-skills

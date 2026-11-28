@@ -172,6 +172,15 @@
       ]
     },
     {
+      "name": "musicologist",
+      "source": "./",
+      "strict": false,
+      "description": "Analyze, compose, arrange, and edit music at the notation level through MusicXML (.musicxml, .mxl) and MuseScore (.mscz) files, using code for parsing, validation, and rendering. Use when the user wants harmonic, formal, or voice-leading analysis of a score, a reharmonization, style rewrite, arrangement, completion, or new piece written as notation, or repair of notation errors, markings, or layout.",
+      "skills": [
+        "./musicologist"
+      ]
+    },
+    {
       "name": "obsidian-assistant",
       "source": "./",
       "strict": false,
