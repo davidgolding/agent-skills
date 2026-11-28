@@ -41,6 +41,7 @@ Then install any skill:
 /plugin install obsidian-assistant --marketplace davidgolding/agent-skills
 /plugin install obsidian-navigator --marketplace davidgolding/agent-skills
 /plugin install personal-trainer --marketplace davidgolding/agent-skills
+/plugin install process-architect --marketplace davidgolding/agent-skills
 /plugin install prose-fingerprinter --marketplace davidgolding/agent-skills
 /plugin install reading-interlocutor --marketplace davidgolding/agent-skills
 /plugin install rhetorician --marketplace davidgolding/agent-skills

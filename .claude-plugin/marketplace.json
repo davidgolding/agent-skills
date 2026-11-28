@@ -208,6 +208,15 @@
       ]
     },
     {
+      "name": "process-architect",
+      "source": "./",
+      "strict": false,
+      "description": "Interview-led problem solving for workplace processes and workflows - map how work actually gets done, diagnose the problem (bottlenecks, handoff or ownership gaps, slow decisions, overload, rework, stalled change), generate options scoped to the caller's authority, forecast where each leads, set success measures, and deliver quick ideas, a report, or a proposal, with an engagement file for later follow-up. Use when the user wants help fixing or redesigning a team process, workflow, approval chain, meeting cadence, intake, handoff, or rollout, asks to be interviewed about a work problem, or wants to check progress on an earlier process-architect engagement. Not for decisions about individual employees, HR or legal advice, or building software automations.",
+      "skills": [
+        "./process-architect"
+      ]
+    },
+    {
       "name": "prose-fingerprinter",
       "source": "./",
       "strict": false,
