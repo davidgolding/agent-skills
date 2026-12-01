@@ -181,6 +181,15 @@
       ]
     },
     {
+      "name": "nutritionist",
+      "source": "./",
+      "strict": false,
+      "description": "Build evidence-graded eating plans from plain-language food logs - an onboarding interview, repeating log-and-menu cycles, and rotating menus fitted to tastes, budget, food access, cooking time, and kitchen tools - and appraise diet fads and supplement claims against a strict evidence rubric. Use when the user wants help with what to eat, meal planning, a food log review, recipes, or whether a diet, study, or supplement claim holds up.",
+      "skills": [
+        "./nutritionist"
+      ]
+    },
+    {
       "name": "obsidian-assistant",
       "source": "./",
       "strict": false,
@@ -196,6 +205,15 @@
       "description": "Navigate an Obsidian vault using the obsidian-cli tool. Use this skill to answer questions, search notes, and traverse the vault by dynamically following Wikilinks and backlinks to gather context across multiple notes.",
       "skills": [
         "./obsidian-navigator"
+      ]
+    },
+    {
+      "name": "personal-editor",
+      "source": "./",
+      "strict": false,
+      "description": "Copyedit and critique prose of any length, pasted or attached, in four passes - line edits, prose fingerprint, rhetorical figures, and a prize-caliber verdict against Nobel, Booker, Pulitzer, Bancroft, and Parkman standards - editing attached files as tracked changes and comments. Use when the user wants line edits, style or rhetorical analysis, or an award-caliber verdict on a passage, chapter, or document.",
+      "skills": [
+        "./personal-editor"
       ]
     },
     {

@@ -38,8 +38,10 @@ Then install any skill:
 /plugin install lit-review-compiler --marketplace davidgolding/agent-skills
 /plugin install meal-planner --marketplace davidgolding/agent-skills
 /plugin install musicologist --marketplace davidgolding/agent-skills
+/plugin install nutritionist --marketplace davidgolding/agent-skills
 /plugin install obsidian-assistant --marketplace davidgolding/agent-skills
 /plugin install obsidian-navigator --marketplace davidgolding/agent-skills
+/plugin install personal-editor --marketplace davidgolding/agent-skills
 /plugin install personal-trainer --marketplace davidgolding/agent-skills
 /plugin install process-architect --marketplace davidgolding/agent-skills
 /plugin install prose-fingerprinter --marketplace davidgolding/agent-skills
