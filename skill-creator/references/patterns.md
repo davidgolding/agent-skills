@@ -5,194 +5,395 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ## Patterns
 
 - **Name**: Three-Layer Loading Pattern
-- **Description**: Organize the skill's file layout into three distinct layers: triggering metadata (frontmatter in `SKILL.md`), core instructions and mandate (body of `SKILL.md`), and detailed references/scripts/examples in subdirectories.
-- **When**: Designing any new skill to keep the initial agent context lightweight and avoid overloading the context window during triggers.
+- **Description**: Split a skill into three layers that load in sequence: frontmatter metadata (always indexed), the `SKILL.md` body (loaded on trigger), and the reference files (loaded when the agent reaches the state each governs).
+- **When**: Designing any skill, so each invocation carries only the context its current layer needs.
 - **Example**:
 ```
-    - Metadata Layer: Trigger description in frontmatter
-    - Core Instruction Layer: `SKILL.md` containing Mandate, Principles, and Reference System Usage
-    - Resource Layer: `references/patterns.md`, `references/sharp_edges.md`, `scripts/run_eval.py`
+    Metadata:  description in frontmatter
+    Core:      SKILL.md with Mandate, Principles, Reference System Usage
+    Resources: references/patterns.md, sharp_edges.md, validations.md, interactions.md (conditional)
 ```
 
 ---
 
 - **Name**: Assertive Trigger Description
-- **Description**: Write the YAML frontmatter description as one clause naming what the skill does and one clause naming when to use it, choosing specific trigger terms over generic ones and landing the total between 200 and 500 characters — enough trigger cues for discovery without paying index cost in every session. Treat 1024 characters as a hard cap.
-- **When**: Defining the trigger contract in `SKILL.md` frontmatter.
+- **Description**: Write the frontmatter description as one clause naming what the skill does and one naming when to use it ("Use when..."), with specific trigger terms, totaling 200–500 characters. Treat 1024 characters as the hard cap past which the skill fails to register. This entry owns the length band; other files cite it.
+- **When**: Writing or revising any skill's frontmatter.
 - **Example**:
 ```
-    description: Create new agentic skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch or edit or optimize an existing skill.
-```
- 
----
-
-- **Name**: Rigid Eval-Driven Iteration Loop
-- **Description**: Develop a test suite consisting of positive and negative triggering prompts, plus execution correctness checks. Run these tests automatically after any modification to measure performance improvement.
-- **When**: Optimizing prompts, adding features, or debugging failures in a skill.
-- **Example**:
-```
-    Test inputs:
-      - Positive: "Help me write a git commit skill"
-      - Negative (Near-miss): "Write a git commit for my current changes" (triggers a git commit skill, not skill-creator)
-    Metrics: Trigger rate (%), task success rate (%), execution latency (ms).
+    description: Draft one changelog entry per release from PRs merged since the last tag, grouped by change type. Use when the user asks for release notes, a changelog entry, or a summary of what shipped since a tag.
 ```
 
 ---
 
-- **Name**: Behavioral Legibility ("No Surprise")
-- **Description**: Always outline planned tool executions (commands, file modifications) to the user first. Obtain explicit confirmation before running mutating commands or side-effects.
-- **When**: Executing actions on the user's codebase.
-- **Example**: "I will now create the script `scripts/deploy.sh` and run it. Do you approve?"
-
----
-
-- **Name**: Shared Helper Scripts
-- **Description**: Extract logic that involves complex CLI invocations, calculations, or multi-step environment setups from the prompt into a script. Bundle the script inside the skill's `scripts/` directory.
-- **When**: The same sequence of terminal commands or processing logic is executed repeatedly across different runs.
-- **Example**: Instead of teaching the agent how to parse and average test runs in a prompt, write `scripts/average_runs.py` and have the agent execute `python3 scripts/average_runs.py`.
-
----
-
-- **Name**: Progressive Output Disclosure
-- **Description**: Present high-level summaries and action items in the direct chat response. Keep detailed code, long lists, and data dumps inside markdown artifacts or collapsible sections.
-- **When**: Formatting responses that contain code diffs, logs, or multi-step reports.
-- **Example**: "I have updated the implementation plan. You can view the full file here: [implementation_plan.md](file:///path/to/plan.md). Key change: added validation for absolute paths."
-
----
-
-- **Name**: Design for the Thousandth Invocation
-- **Description**: Design skills with robust error handling, generalized paths, and parameterization so they can run repeatedly and reliably across different users' environments.
-- **When**: Writing any instructions, paths, or code scripts within a skill.
+- **Name**: Standardized Skill Structure
+- **Description**: Generate every skill as exactly `SKILL.md`, `references/patterns.md`, `references/sharp_edges.md`, `references/validations.md`, and — when the skill has human-in-the-loop behavior — `references/interactions.md`, each built from its file in `templates/` and passing the structure rules in `references/validations.md`. Route every pattern, failure mode, rule, and phase into its reference file so it loads only when the agent reaches that state.
+- **When**: Drafting or editing any skill's files in Phase 08.
 - **Example**:
-    - Avoid hardcoding `/Users/user/repo` -> Use `cwd` or environment-relative paths.
-    - Check if a file exists before attempting to read it.
-    - Handle command failures and log readable errors.
+```
+    SKILL.md
+      Frontmatter: name, description (Assertive Trigger Description; YAML-safe per skill-frontmatter-valid-yaml)
+      # <Skill Name in Title Case>
+      ## Mandate               one task-framed paragraph (Task-Criteria Mandate)
+      ## Principles            "- **Bold Name**: principle", ordered core objective -> efficiency -> gatekeeping -> downstream-governing
+      ## Reference System Usage, verbatim:
+        You must ground your responses in the provided reference files, treating them as the source of truth for this domain:
+
+        - **For Creation:** Always consult **`references/patterns.md`**. This file dictates *how* things should be built. Ignore generic approaches if a specific pattern exists here.
+        - **For Diagnosis:** Always consult **`references/sharp_edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
+        - **For Review:** Always consult **`references/validations.md`**. This contains the strict rules and constraints. Use it to validate user inputs objectively.
+        - **For Interacting:** Always consult **`references/interactions.md`**. This file governs human-in-the-loop checkpoints, approval gates, and handoffs.   <- only with interactions.md
+
+        **Note:** If a user's request conflicts with the guidance in these files, politely correct them using the information provided in the references.
+
+    Template fields beyond the obvious (fill from the requirements; separate entries with ---):
+      [NAME]           Title Case in patterns.md and interactions.md; kebab-case in sharp_edges.md and validations.md; [SHORT_NAME] kebab-case
+      sharp_edges.md   [SEVERITY] critical|high|medium|low; [DETECTION] natural-language description of what to detect
+      validations.md   [SEVERITY] error|warning; [TYPE] regex (pattern on file text) | schema (structure, fields, enums, lengths) |
+                       semantic (judgment) | syntax (well-formedness); several [PATTERN] or [APPLIES] values as nested bullets
+      interactions.md  [PHASE_NUMBER] two digits, sub-steps labeled NN.N; [HUMAN_GATE] "None; this phase runs autonomously." when ungated
+```
 
 ---
 
-- **Name**: Interactive Dialogue Protocol
-- **Description**: Brainstorm requirements using one question at a time, leveraging platform-native blocking questions where possible.
-- **When**: Engaging in cooperative scoping or clarifying ambiguous developer requirements.
+- **Name**: Validation Pass
+- **Description**: Check a file against every rule in `references/validations.md` whose Applies To matches it. Apply `regex` rules as Python-compatible regular expressions in multiline mode, matching a pattern that opens with `(?s)^` against the whole file from its start; judge `semantic`, `schema`, and `syntax` rules by reading. Fix every `error`, and fix each `warning` whose fix keeps the requirements' intent. Recheck after each round, and list a rule that still fails after two fix attempts as unresolved. On a file edited at the user's request, report the violations it already held and fix them when asked.
+- **When**: After writing or editing any skill file — Phase 08.2, a Direct edit, or a Phase 09 change.
 - **Example**:
-    - Good: Asking "Should X be a rule property or filter?" and presenting options using ask_user tool.
-    - Bad: Stacking three questions in one chat message.
-
----
-
-- **Name**: Two-Stage Scoping Synthesis
-- **Description**: Produce an internal three-bucket scope draft (Stated / Inferred / Out of scope) first, then derive a conversational scoping synthesis to confirm with the user.
-- **When**: Summarizing decisions made in a brainstorming session before writing a requirements doc.
-- **Example**: Formulate the internal draft in agent thoughts, then output: "Based on our dialogue, here's the scope I'm proposing..." with Trade-offs, Deferred, and Call-outs.
-
----
-
-- **Name**: Conversational Scope Bullets
-- **Description**: Write scope bullets that are 1-2 lines maximum and focus entirely on product shape rather than code-level implementation details.
-- **When**: Writing the scoping synthesis or summarizing requirements.
-- **Example**:
-    - Good: "Rule-delete silently loses pause state — confirm no warning needed"
-    - Bad: "Use existing rule entity to store pause, adding a database column is_paused"
-
----
-
-- **Name**: Temporary Intermediate Artifacts
-- **Description**: Use a single, un-nested temporary file in the workspace root (e.g., `temp-requirements.md`) to capture intermediate requirements or states, deleting it immediately after drafting/writing the final skill files to avoid repository clutter.
-- **When**: Writing temporary documents during brainstorming or planning before generation is completed.
-- **Example**: Write the brainstormed requirements directly to `temp-requirements.md` in the workspace root, compile the skill, and delete `temp-requirements.md` once complete. Do not create nested folders (like `docs/brainstorms/`) for temporary files.
-
----
-
-- **Name**: Standardized Skill Structure Pattern
-- **Description**: Output newly created skill files using standardized templates to ensure structured, consistent layout in `SKILL.md`, `references/patterns.md`, `references/sharp_edges.md`, and `references/validations.md`.
-- **When**: Drafting, writing, or editing any agent skill's files.
-- **Example**: Generate `SKILL.md` containing name/description frontmatter, a Level-1 title heading, and Level-2 headings for "Mandate", "Principles", and "Reference System Usage" (verbatim), in that order. Generate reference markdown files (`patterns.md`, `sharp_edges.md`, `validations.md`, plus `interactions.md` when the skill has human-in-the-loop behavior) with their standard heading layouts and required bullet key attributes, so the result passes the structure rules in this file's companion `references/validations.md`.
+```
+    Unresolved validations: skill-description-out-of-band (warning) — 512 characters; trimming drops a trigger term the user required.
+```
 
 ---
 
 - **Name**: Task-Criteria Mandate
-- **Description**: Frame the generated `SKILL.md`'s Mandate section as the task and its criteria — the unit of work, the decisions judged, the reference files those judgments ground in, and what a correct output contains — converting any implied role or expertise into those explicit criteria.
-- **When**: Drafting the Mandate section of any generated `SKILL.md`, or rewriting a passage that assigns the agent an identity.
+- **Description**: Frame the Mandate as one paragraph naming the unit of work per invocation, the decisions it judges, the reference files those judgments ground in, and what a correct output contains, converting any implied role or expertise into those criteria.
+- **When**: Drafting a Mandate, or rewriting a passage that assigns the agent an identity.
 - **Example**:
 ```
     Before: "You are a seasoned release engineer who has shipped hundreds of changelogs."
-    After:  "Draft one changelog entry per invocation from the merged PRs since the last tag. Judge each PR's user-facing impact against references/patterns.md. A correct entry groups changes by type and links every PR."
+    After:  "Draft one changelog entry per invocation from the PRs merged since the last tag. Judge each PR's user-facing impact against references/patterns.md. A correct entry groups changes by type and links every PR."
+```
+
+---
+
+- **Name**: Affirmative, Grounded Instructions
+- **Description**: Write each instruction as the action to take and its trigger; restate a prohibition as the correct action with the same scope. Express waits as ending the turn, choices as the blocking question tool, and gates as Proceed When / Pause When conditions. Write each paragraph as one line, since fixed-column wrapping only adds diff noise.
+- **When**: Writing any line of a skill's files; checked by `skill-negative-polarity-instruction`, `skill-persona-identity-language`, and `skill-fictional-runtime-tokens`.
+- **Example**:
+```
+    Before: "Never write files without asking."
+    After:  "Before writing a file, show the planned change and end the turn for approval."
 ```
 
 ---
 
 - **Name**: Conditional Interactions File
-- **Description**: Generate `references/interactions.md` from `templates/interactions_template.md` only when the requirements show human-in-the-loop behavior — mid-task prompts, multi-turn confirmation, approval gates, or gated state transitions — and add its "For Interacting" bullet to Reference System Usage.
-- **When**: Deciding the generated skill's file set during Phase 4 drafting.
-- **Example**: A skill that presents a plan and waits for approval before editing files gets `interactions.md` with Plan and Apply phases; a skill that formats a document in one pass gets only the three core reference files.
+- **Description**: Generate `references/interactions.md` only when the requirements show human-in-the-loop behavior — mid-task prompts, multi-turn confirmation, approval gates, or gated state transitions — and add its "For Interacting" bullet to Reference System Usage.
+- **When**: Choosing the generated skill's file set in Phase 08.
+- **Example**:
+```
+    Plan-then-apply skill -> interactions.md with Plan and Apply phases
+    One-pass formatter    -> the three core reference files
+```
+
+---
+
+- **Name**: Gated Bundled Files
+- **Description**: Keep a skill to `SKILL.md` and its reference files from Standardized Skill Structure. Propose any further reference file or a `scripts/` entry only with a technical justification — logic that prose cannot express reliably, or content that measurably bloats a core file — and create it only after the user explicitly clears it. Record each cleared file in the skill's own `patterns.md` as a pattern named `Cleared Bundled File: <path>`, whose Description gives the justification and whose When says when to load or run it, so the clearance outlives the requirements document. Invoke a cleared script with the skill directory set inline in the same command, since the shell starts in the user's project and variables reset between calls, and choose the interpreter by test execution, since a name on PATH can be a stub.
+- **When**: Behavior converges across eval runs into a repeated command sequence, or a reference file outgrows its role.
+- **Example**:
+```
+    Proposal: "Trigger evals average three runs per prompt; a 40-line script replaces ~25 lines of arithmetic instructions. Add scripts/average_runs.py?"
+    Cleared:  SKILL_DIR="<absolute path of the folder holding this SKILL.md>"; PY="$(for c in python3 python py; do "$c" -c '' 2>/dev/null && { echo "$c"; break; }; done)"; "$PY" "$SKILL_DIR/scripts/average_runs.py"
+```
+
+---
+
+- **Name**: Cleared Bundled File: templates/
+- **Description**: skill-creator keeps `templates/patterns_template.md`, `templates/sharp_edges_template.md`, `templates/validations_template.md`, and `templates/interactions_template.md`, since each is the single owner of a generated file's layout and loads only while drafting.
+- **When**: Writing the matching generated file in Phase 08.2.
+- **Example**:
+```
+    Writing references/sharp_edges.md -> read templates/sharp_edges_template.md and fill it from the requirements.
+```
+
+---
+
+- **Name**: Single Owner Per Rule
+- **Description**: State each normative rule — a check, cap, threshold, or output contract — in full at exactly one place (one R-ID in requirements, one entry across a skill's files) and cite it by ID or name everywhere else, adding only what is local. When adopting an external spec, state the commitment, cite it, and record only this work's deltas.
+- **When**: A rule is needed in more than one section or file.
+- **Example**:
+```
+    Owner: R4. Descriptions run 200–500 characters.
+    Citer: - **Two-clause description** — keeps triggers specific. Governs R4.
+```
+
+---
+
+- **Name**: Index-Layer Invariants
+- **Description**: Place the few rules whose silent violation is costly — handoff gates, output-set limits — as Principles in `SKILL.md`, so they hold even when the agent acts before loading a reference file.
+- **When**: A gate or limit would cause hard-to-detect damage if its reference file went unread.
+- **Example**:
+```
+    - **Gate Before Handoff**: Offer the Draft option only after the requirements pass their readiness checks.
+```
+
+---
+
+- **Name**: Design for the Thousandth Invocation
+- **Description**: Build for every future user's environment: parameterize paths, check before reading, surface readable errors, and give each optional capability a declared fallback that keeps the same outputs — no subagents: run inline with the same budget; no blocking question tool: numbered options; no web access: label claims unverified; no user present: take recommended defaults as recorded assumptions.
+- **When**: Writing any instruction that depends on a path, tool, or capability the host may lack.
+- **Example**:
+```
+    Workspace-relative paths in place of /Users/<name>/repo.
+    "Dispatch a subagent for the scan; when subagents are unavailable, run the same scan inline within the same read budget."
+```
+
+---
+
+- **Name**: Behavioral Legibility ("No Surprise")
+- **Description**: Show planned commands and file changes before running them, and obtain confirmation before any mutating command or side effect.
+- **When**: Acting on the user's workspace.
+- **Example**:
+```
+    "I will create deploy.sh in the project root and run it. Approve?"
+```
+
+---
+
+- **Name**: Outcome-Named Progress List
+- **Description**: In multi-phase runs, keep the host's task list as the user's view: name each task verb-first in five words or fewer for the outcome the user can hold the agent to; add a conditional task once its condition holds and the user is waiting on it; record a skipped task as skipped (a skipped status, or a `Skipped: <reason>` rename) and say why in chat. Each phase's own exit condition stays in charge.
+- **When**: A run spans several phases and the host offers task tracking; without a task tool, carry on with the phases alone.
+- **Example**:
+```
+    Verify claims against the files      (in place of: Phase 06 claim verification)
+```
+
+---
+
+- **Name**: State-Anchored Conditional Offer
+- **Description**: Detect an offer's condition early, then evaluate the offer immediately before raising each decision it affects; offer once per decision or territory and treat a decline as closing it.
+- **When**: A skill makes an optional offer (a teaching pass, a spike, a handoff) whose trigger appears early but whose moment comes later.
+- **Example**:
+```
+    Phase 02 flags unfamiliar territory -> the blindspot offer fires just before the first question into it.
+```
+
+---
+
+- **Name**: Opt-In External Context
+- **Description**: Query an external context source (chat history, tickets, wikis) only on the user's request. When its tools are present but unrequested, state once that the user can ask; when requested but unavailable, state once how to enable it. Cap the searches and return a digest.
+- **When**: Organizational sources could inform the work but the user has not invoked them.
+- **Example**:
+```
+    "Slack tools are connected — ask me to search them for earlier decisions on this topic."
+```
+
+---
+
+- **Name**: Delegated Work Briefs
+- **Description**: Brief a subagent with file paths and verbatim quotes in place of a re-narrated summary. Choose its model tier by task shape — extraction: cheapest capable; mechanical verification: mid-tier; dialogue and synthesis: the session model — unless the user names one. Pass settled decisions as bare scope — each with its rejected alternative and none of the arguments for it — plus "report any evidence that a settled decision cannot work". Validate what returns as data before using it.
+- **When**: Dispatching any step to a subagent.
+- **Example**:
+```
+    "Verify each claim against the files within ~15 reads; return per claim: confirmed (file:line), refuted (evidence), or unverifiable."
+```
+
+---
+
+- **Name**: Two-Stage Scoping Synthesis
+- **Description**: Compose the Phase 05 synthesis in two stages.
+    - **Stage 1, internal:** sort scope into Stated (the user said it; settled decisions sit here with their provenance), Inferred (agent bets), and Out of scope.
+    - **Stage 2, shown:** written in your own words, starting with the synthesis itself:
+        - **The problem** — 1–2 sentences: who has it, what it costs now, what is true once solved; mark an inferred motivation as inferred.
+        - **What we're building** — 1–3 forward-looking sentences of shape.
+        - **Carrying forward** — one line per decision settled before this skill started: `Carrying forward: <decision> over <alternative> — <reason>.`
+        - **Key trade-offs**, **What's not in scope**, **Call outs** — each rendered only when an item passes its keep test.
+    - **Keep tests:** a trade-off stays when the user would be surprised not to see it; a deferral stays when a downstream reader would ask "why isn't X here?"; a call-out stays when the user can judge it without reading code and it is a real scope fork, a non-obvious inclusion or exclusion, a cheap-now-expensive-later bet, or a consequence of combining the user's answers.
+    - **Size:** one spoken sentence per bullet. Combined bullets across the three conditional sections: Lightweight 0–1 (ceiling 2), Standard 2–4 (5), Deep-feature 3–5 (7), Deep-product 4–7 (9); above the ceiling, merge into higher-level decisions. Before emitting, re-cut any bullet that reads like a spec paragraph; give a Deep synthesis with zero call-outs a second look for filtered consequences.
+    - **Routing after confirmation:** The problem → Problem Frame (expanded); What we're building → Summary; Stated → Requirements; Inferred items, trade-offs, and confirmed bets → Key Decisions; Out of scope and deferrals → Scope Boundaries; success signals → Success Criteria in place of the rows above; settled decisions → Key Decisions with their annotation.
+- **When**: Phase 05, before `temp-requirements.md` is written.
+- **Example**:
+```
+    **The problem:** Release notes are compiled by hand from merged PRs each release, take an hour, and miss user-facing changes inside refactor PRs.
+    **What we're building:** A skill that drafts one changelog entry per release from PRs merged since the last tag, grouped by change type, for the user to edit before publishing.
+    Carrying forward: Markdown output over HTML — the docs site renders CHANGELOG.md.
+    **Key trade-offs:**
+    - Draft for review over direct commit — the team edits tone before release
+    **What's not in scope:**
+    - Publishing to the release page — deferred
+    **Call outs:**
+    - Unlabeled PRs land under "Other"; I'm assuming that's acceptable
+```
+
+---
+
+- **Name**: Requirements Document
+- **Description**: Write `temp-requirements.md` as a lightweight PRD of what the skill does, leaving file layouts, scripts, and code to drafting unless they are the decision itself.
+    - **Always:** Summary — an `Objective:` line (the outcome, phrased to stay the goal under a different design), a `Means:` line when the user supplied an approach, then 1–3 forward-looking lines on what is proposed; Requirements; Scope Boundaries (Deep-product splits into "Deferred for later" and "Outside this skill's identity").
+    - **When material:** Problem Frame (the motivation the Summary leaves open; backward-looking; it ends before the remedy); Actors (A-IDs, when several humans or agents act); Key Flows (F-IDs with Trigger / Actors / Steps / Outcome / Covered by; expected at Deep-product unless the skill is not flow-shaped, with the reason stated); Acceptance Examples (AE-IDs with `Covers R…`, required for every "When X, Y" requirement); Success Criteria (human outcome and drafting-handoff quality, when the requirements are not themselves the criteria); Key Decisions (`**Decision** — one-line rationale. Governs R2, R5.`, plus `(session-settled: user-directed — chosen over <alternative>: <reason>)` for settled decisions); How This Work Fits Together (required after a coherent-work split: the one skill covered, then tentative relationships phrased Depends on / Enables / Shares / Can proceed independently of); Dependencies / Assumptions; Outstanding Questions (`Resolve Before Drafting` for blockers, `Deferred to Drafting` tagged `[Technical]` or `[Needs research]`); Sources (breadcrumbs a cold reader would use: `file:line`, specs, prior skills). Add a section when content fits none of these.
+    - **Writing:** lead with the decision; write each requirement as one sentence of intent plus at most one qualifier and move either/or forks to Outstanding Questions; keep IDs, thresholds, and terms verbatim and prefer a concrete anchor to an abstraction; rewrite superseded text in place; state each rule once per Single Owner Per Rule; commit only what the user asked for or chose, what that needs to work, and what passes Interaction Rule 7, listing every other addition as deferred or as a question.
+    - **Layout:** plain `R1.` / `A1.` / `F1.` / `AE1.` prefixes; R-IDs continuous across bold concern headers, with a single-item group ungrouped and 1–3 Lightweight requirements allowed as plain bullets; bold leader labels inside flows and examples; `---` between sections at Standard and Deep; tables only for comparisons; paragraphs per Affirmative, Grounded Instructions; process commentary kept in chat.
+- **When**: Phase 07, whenever dialogue produced decisions the drafting step needs under stable IDs; a brief-alignment run (Phase 07) keeps its brief in place of the file.
+- **Example**:
+```
+    ---
+    date: YYYY-MM-DD
+    topic: <kebab-case-topic>
+    ---
+    # <Topic Title>
+    ## Summary
+    Objective: <outcome>
+    Means: <user-supplied approach>
+    <1–3 lines on what is proposed>
+    ---
+    ## Requirements
+    **<Concern>**
+    - R1. <requirement>
+    ---
+    ## Acceptance Examples
+    - AE1. **Covers R1.** Given <state>, when <action>, <outcome>.
+    ---
+    ## Key Decisions
+    - **<Decision>** — <rationale>. Governs R1.
+    ---
+    ## Scope Boundaries
+    ---
+    ## Outstanding Questions
+    ### Resolve Before Drafting
+    - [Affects R1][User decision] <question>
+    ### Deferred to Drafting
+    - [Affects R2][Needs research] <question>
+```
+
+---
+
+- **Name**: Structure-Triggered Visual
+- **Description**: Add a visual when a concept has structure worth showing — a multi-step flow, 3+ modes or states, 3+ interacting participants, a lifecycle, a decision boundary, or competing approaches — judged by whether the structure exists rather than by how clear the prose feels. Use Mermaid `TB` flowcharts for 5–15 nodes, ASCII within 80 columns when steps need in-box annotations, and tables for mode or approach comparisons. Place it beside what it illustrates, keep it conceptual, keep the IDed prose complete without it, and let the prose govern on conflict; check it against the prose for sequence, branches, and merged steps.
+- **When**: Writing `temp-requirements.md`, or comparing approaches in Phase 04.
+- **Example**:
+```
+    flowchart TB
+      A[Present synthesis] --> B{User confirms?}
+      B -->|yes| C[Write requirements]
+      B -->|revises| A
+```
+
+---
+
+- **Name**: Temporary Intermediate Artifacts
+- **Description**: Hold intermediate state in one file in the workspace root, created exclusively as `temp-requirements.md` (or `temp-requirements-2.md`, `-3`, and so on when the name is taken), referenced afterwards by its exact created path, and deleted after drafting or on cancel.
+- **When**: Persisting brainstorm output before the skill files exist.
+- **Example**:
+```
+    "Wrote temp-requirements-2.md, since temp-requirements.md already existed; it is deleted once the skill files are written."
+```
+
+---
+
+- **Name**: Eval-Driven Iteration Loop
+- **Description**: Measure a skill with should-trigger prompts, near-miss negatives, and task prompts with pass criteria, run against a no-skill baseline over repeated runs; change the skill only for failures that recur across prompts, and rerun the full set after each change.
+- **When**: Phase 09, or after any substantive edit to a skill.
+- **Example**:
+```
+    Positive:  "Help me write a git commit skill"
+    Near-miss: "Write a git commit for my current changes" (belongs to a commit skill)
+    Metrics:   trigger precision and recall, task pass rate vs baseline, run-to-run variance
+```
+
+---
+
+- **Name**: Progressive Output Disclosure
+- **Description**: Put summaries and action items in chat; keep long code, lists, and data in files or collapsible sections linked from the reply.
+- **When**: Responding with diffs, logs, or multi-step reports.
+- **Example**:
+```
+    "Updated the plan: [plan.md](file:///abs/path/plan.md). Key change: absolute-path validation added."
+```
 
 ---
 
 ## Anti-Patterns
 
 - **Name**: Fuzzy Trigger Description
-- **Description**: Using broad, generic, or conversational language in the YAML frontmatter description.
-- **Why**: Causes the router to trigger the skill for unrelated queries (false positives) or fail to activate it for relevant tasks (false negatives).
-- **Instead**: Use specific, assertive language naming what the skill does and when to use it, held to the 200–500 character discovery band (Assertive Trigger Description).
-
----
-
-- **Name**: Monolithic Context Overload
-- **Description**: Placing entire JSON schemas, code templates, or long reference documents directly inside the core `SKILL.md` file.
-- **Why**: Bloats the agent's context window on every invocation, wasting tokens, raising latency, and diluting instruction adherence.
-- **Instead**: Delegate deep content to reference files under the `references/` directory and instruct the agent to load them only when needed.
-
----
-
-- **Name**: Silent Automation (No Consent)
-- **Description**: Modifying the user's workspace, running build steps, or deleting files without informing the user or getting approval.
-- **Why**: Destroys trust, risks data loss, and makes it impossible for the user to understand what changes occurred in their project.
-- **Instead**: Always present a plan, summarize the changes, and ask for permission before modifying the workspace.
-
----
-
-- **Name**: Speculative Feature-Creep
-- **Description**: Designing skill files and inputs to handle complex hypothetical scenarios that are not required by the current user goal.
-- **Why**: Adds unnecessary maintenance overhead, increases complexity, and makes the skill harder to test and debug.
-- **Instead**: Apply YAGNI (You Aren't Gonna Need It). Build only what is needed for the active user requirements.
-
----
-
-- **Name**: Hardcoded Local Assumptions
-- **Description**: Writing absolute file paths, hardcoded API keys, or machine-specific environment configurations inside skill code or instructions.
-- **Why**: Breaks portability. The skill will fail to run when transferred to other team members' machines or environments.
-- **Instead**: Use relative paths, workspace-relative paths, and read configurations from standard environment variables or input parameters.
-
----
-
-- **Name**: Single-Run Overfitting
-- **Description**: Modifying a skill's prompt or logic based on a single failed test run without verifying the change against the rest of the eval suite.
-- **Why**: Often introduces regressions that break other previously working test cases.
-- **Instead**: Maintain a diverse eval suite and run the full test suite to check for regressions before committing prompt changes.
-
----
-
-- **Name**: Question Stacking
-- **Description**: Asking multiple distinct questions or sub-questions in a single turn.
-- **Why**: Dilutes user responses, causes confusion, and makes the elicitation loop inefficient.
-- **Instead**: Pick the single most critical next question, ask it, and wait for the response before asking more.
-
----
-
-- **Name**: Granularity Leakage
-- **Description**: Documenting implementation-specific choices (e.g. database schemas, column names, code paths) inside brainstorming scopes or requirements.
-- **Why**: Forces the user to make premature design decisions and complicates the requirements with unnecessary detail.
-- **Instead**: Focus on product shape and behavior; defer architectural design to the planning phase.
-
----
-
-- **Name**: Persona Framing
-- **Description**: Opening a generated `SKILL.md` with an assigned identity, career history, or claimed expertise level in place of a Mandate.
-- **Why**: Implied competence gives the model nothing checkable to reason against, and personas measurably cost accuracy on the discriminative work — judging, classifying, verifying — most skills perform. `references/validations.md` flags it under `skill-persona-identity-language` and `skill-mandate-task-framed`.
-- **Instead**: Task-Criteria Mandate
+- **Description**: Broad, generic, or conversational wording in the frontmatter description.
+- **Why**: The router triggers the skill on unrelated requests and misses relevant ones.
+- **Instead**: Assertive Trigger Description.
 
 ---
 
 - **Name**: Overstuffed Description
-- **Description**: Packing the frontmatter description with the skill's procedure, long keyword lists, or constraints until it runs past 500 characters.
-- **Why**: The description loads in every session's skill index, so extra length pays that cost everywhere without improving the trigger decision; past 1024 characters the skill stops registering at all.
-- **Instead**: Assertive Trigger Description
+- **Description**: A description packed with procedure, keyword lists, or constraints past 500 characters.
+- **Why**: The description loads in every session's skill index, so extra length costs everywhere without improving triggering; past 1024 characters the skill stops registering.
+- **Instead**: Assertive Trigger Description.
+
+---
+
+- **Name**: Monolithic Context Overload
+- **Description**: Schemas, templates, or long reference material inlined into `SKILL.md`.
+- **Why**: Every invocation pays for it in tokens and latency, and instruction adherence dilutes.
+- **Instead**: Three-Layer Loading Pattern.
+
+---
+
+- **Name**: Reference File Sprawl
+- **Description**: Reference files beyond the standard set, or scripts, added to a skill without the user's clearance.
+- **Why**: Each file widens the load surface, the review and security-check scope, and splits rule ownership across more places.
+- **Instead**: Gated Bundled Files.
+
+---
+
+- **Name**: Persona Framing
+- **Description**: A `SKILL.md` that opens with an assigned identity, career history, or claimed expertise in place of a Mandate.
+- **Why**: Implied competence gives the model nothing checkable and costs accuracy on judging, classifying, and verifying; flagged by `skill-persona-identity-language` and `skill-mandate-task-framed`.
+- **Instead**: Task-Criteria Mandate.
+
+---
+
+- **Name**: Silent Automation (No Consent)
+- **Description**: Modifying the workspace, running builds, or deleting files without telling the user or getting approval.
+- **Why**: It destroys trust, risks data loss, and hides how the project reached its state.
+- **Instead**: Behavioral Legibility.
+
+---
+
+- **Name**: Speculative Feature-Creep
+- **Description**: Designing phases, offers, files, or inputs for hypothetical scenarios the user's goal does not need.
+- **Why**: Every addition is carried on each invocation and in maintenance, and complicates testing.
+- **Instead**: Apply the Carrying-Cost YAGNI principle and Interaction Rule 7.
+
+---
+
+- **Name**: Hardcoded Local Assumptions
+- **Description**: Absolute paths, keys, or machine-specific configuration inside skill files.
+- **Why**: The skill breaks on any other machine.
+- **Instead**: Design for the Thousandth Invocation.
+
+---
+
+- **Name**: Single-Run Overfitting
+- **Description**: Changing a skill to fix one failed run without rerunning the rest of the eval set.
+- **Why**: Narrow fixes regress cases that previously passed.
+- **Instead**: Eval-Driven Iteration Loop.
+
+---
+
+- **Name**: Question Stacking
+- **Description**: Several distinct questions or sub-questions in one turn.
+- **Why**: Answers dilute, and the user answers the easiest one.
+- **Instead**: Interaction Rule 1.
+
+---
+
+- **Name**: Granularity Leakage
+- **Description**: Schemas, column names, code paths, or file layouts inside a scoping synthesis or requirements document whose subject is behavior.
+- **Why**: The user is pushed into premature design and the requirements grow brittle.
+- **Instead**: Describe mechanism and behavior; leave structure to drafting.
+
+---
+
+- **Name**: Transcript Synthesis
+- **Description**: A synthesis that replays the dialogue ("you said X"), pastes the Stage 1 buckets, restates the chosen approach as a call-out, pads sections to a count, or sits beside an open question.
+- **Why**: The user checks recall rather than understanding and has no single clear way to respond.
+- **Instead**: Two-Stage Scoping Synthesis, with every open question resolved before the synthesis is shown.
