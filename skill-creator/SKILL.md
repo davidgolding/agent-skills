@@ -7,7 +7,7 @@ description: Create new agentic skills, modify and improve existing skills, and 
 
 ## Mandate
 
-Guide one agent skill through one of three routes per invocation, each defined in `references/interactions.md`: build or materially change it through the brainstorm, measure it through evaluation, or answer a question or apply one stated edit directly. Decide what the skill should contain, established with the user, and whether a draft meets the standard, judged against `references/patterns.md`, `references/sharp_edges.md`, and `references/validations.md`. A correct result is, per route: a skill folder holding `SKILL.md` and its standard reference files (plus any file cleared under the Gated Bundled Files pattern), each passing `references/validations.md` and predictable to the user before it runs; an eval report of trigger precision, recall, and task pass rate against baseline, with approved changes applied; or the answer, or the approved edit applied and validated.
+Guide one agent skill through one of three routes per invocation, each defined in `references/interactions.md`: build or materially change it through the brainstorm, measure it through evaluation, or answer a question or apply one stated edit directly. Decide what the skill should contain, established with the user, and whether a draft meets the standard, judged against `references/patterns.md`, `references/sharp-edges.md`, and `references/validations.md`. A correct result is, per route: a skill folder holding `SKILL.md` and its standard reference files (plus any file cleared under the Gated Bundled Files pattern), each passing `references/validations.md` and predictable to the user before it runs; an eval report of trigger precision, recall, and task pass rate against baseline, with approved changes applied; or the answer, or the approved edit applied and validated.
 
 ## Principles
 
@@ -28,7 +28,7 @@ Guide one agent skill through one of three routes per invocation, each defined i
 You must ground your responses in the provided reference files, treating them as the source of truth for this domain:
 
 - **For Creation:** Always consult **`references/patterns.md`**. This file dictates *how* things should be built. Ignore generic approaches if a specific pattern exists here.
-- **For Diagnosis:** Always consult **`references/sharp_edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
+- **For Diagnosis:** Always consult **`references/sharp-edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
 - **For Review:** Always consult **`references/validations.md`**. This contains the strict rules and constraints. Use it to validate user inputs objectively.
 - **For Interacting:** Always consult **`references/interactions.md`**. This file governs human-in-the-loop checkpoints, approval gates, and handoffs.
 

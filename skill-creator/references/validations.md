@@ -29,7 +29,7 @@ This document defines the validations used by skill-creator.
 - **Type**: regex
 - **Pattern**:
     - (?s)^(?!.*references/patterns\.md).*$
-    - (?s)^(?!.*references/sharp_edges\.md).*$
+    - (?s)^(?!.*references/sharp-edges\.md).*$
     - (?s)^(?!.*references/validations\.md).*$
 - **Message**: SKILL.md omits a Reference System Usage link to one of the three core reference files.
 - **Fix Action**: Add the missing bullet from the verbatim Reference System Usage block, plus the For Interacting bullet when the skill has `references/interactions.md`.
@@ -43,11 +43,37 @@ This document defines the validations used by skill-creator.
 - **Id**: skill-reference-file-set
 - **Severity**: error
 - **Type**: schema
-- **Pattern**: A skill folder holding any file other than `SKILL.md`, `references/patterns.md`, `references/sharp_edges.md`, `references/validations.md`, and `references/interactions.md`, with no `Cleared Bundled File: <path>` pattern for it in the skill's `references/patterns.md`; or a missing core reference file.
+- **Pattern**: A skill folder holding any file other than `SKILL.md`, `references/patterns.md`, `references/sharp-edges.md`, `references/validations.md`, and `references/interactions.md`, with no `Cleared Bundled File: <path>` pattern for it in the skill's `references/patterns.md`; or a missing core reference file.
 - **Message**: Skills hold SKILL.md and the four standard reference files; anything further needs the user's recorded clearance.
 - **Fix Action**: Fold the extra content into its owning reference file, or obtain and record clearance per the Gated Bundled Files pattern.
 - **Applies To**:
     - *
+
+---
+
+## Kebab-Case File Names
+
+- **Id**: skill-kebab-case-file-names
+- **Severity**: error
+- **Type**: schema
+- **Pattern**: A file or folder name inside the skill, other than `SKILL.md`, that fails `^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+)*$` — uppercase letters, underscores, spaces, or doubled or edge hyphens.
+- **Message**: File and folder names use lowercase letters, digits, and single hyphens, matching the specification's style for skill names, so paths stay portable and predictable.
+- **Fix Action**: Rename the file or folder in kebab-case (`sharp_edges.md` becomes `sharp-edges.md`) and update every path that cites it.
+- **Applies To**:
+    - *
+
+---
+
+## Skill Name Specification
+
+- **Id**: skill-name-spec
+- **Severity**: error
+- **Type**: schema
+- **Pattern**: A frontmatter `name` outside 1–64 characters, containing anything other than `a-z`, `0-9`, and `-`, starting or ending with `-`, containing `--`, or differing from the skill's folder name.
+- **Message**: The Agent Skills specification constrains `name` this way, and a mismatch keeps the skill from loading.
+- **Fix Action**: Rewrite `name` in kebab-case and rename the folder to match.
+- **Applies To**:
+    - SKILL.md
 
 ---
 
@@ -64,13 +90,13 @@ This document defines the validations used by skill-creator.
     - (?s)##\s+Patterns\b(?:(?!##\s+Anti-Patterns).)*\bName\b(?!.*\bDescription\b)(?!.*\bWhen\b)(?!.*\bExample\b).*$
     - (?s)##\s+Anti-Patterns\b.*\bName\b(?!.*\bDescription\b)(?!.*\bWhy\b)(?!.*\bInstead\b).*$
 - **Message**: patterns.md lacks the template layout or a required key (Name, Description, When, Example for patterns; Name, Description, Why, Instead for anti-patterns).
-- **Fix Action**: Restructure patterns.md from `templates/patterns_template.md`.
+- **Fix Action**: Restructure patterns.md from `templates/patterns-template.md`.
 - **Applies To**:
     - *patterns.md
 
 ---
 
-## Skill sharp_edges.md Template Violation
+## Skill sharp-edges.md Template Violation
 
 - **Id**: skill-structure-sharp-edges
 - **Severity**: error
@@ -78,10 +104,10 @@ This document defines the validations used by skill-creator.
 - **Pattern**:
     - (?s)^(?!.*#\s+Sharp\s+Edges).*$
     - (?s)##\s+[A-Za-z\s\-]+\b(?:(?!##).)*\bId\b(?!.*\bSummary\b)(?!.*\bSeverity\b)(?!.*\bSituation\b)(?!.*\bWhy\b)(?!.*\bSolution\b)(?!.*\bSymptoms\b)(?!.*\bDetection\s+Pattern\b).*$
-- **Message**: sharp_edges.md lacks the template layout or a required key (Id, Summary, Severity, Situation, Why, Solution, Symptoms, Detection Pattern).
-- **Fix Action**: Restructure sharp_edges.md from `templates/sharp_edges_template.md`.
+- **Message**: sharp-edges.md lacks the template layout or a required key (Id, Summary, Severity, Situation, Why, Solution, Symptoms, Detection Pattern).
+- **Fix Action**: Restructure sharp-edges.md from `templates/sharp-edges-template.md`.
 - **Applies To**:
-    - *sharp_edges.md
+    - *sharp-edges.md
 
 ---
 
@@ -95,7 +121,7 @@ This document defines the validations used by skill-creator.
 - **Message**: A Detection Pattern is a shorthand identifier in place of a description of what to detect.
 - **Fix Action**: Describe the detectable behavior in natural language (e.g., "Registry entries spanning one page or less that end mid-sentence.").
 - **Applies To**:
-    - *sharp_edges.md
+    - *sharp-edges.md
 
 ---
 
@@ -108,7 +134,7 @@ This document defines the validations used by skill-creator.
     - (?s)^(?!.*#\s+Validations).*$
     - (?s)##\s+[A-Za-z\s\-]+\b(?:(?!##).)*\bId\b(?!.*\bSeverity\b)(?!.*\bType\b)(?!.*\bPattern\b)(?!.*\bMessage\b)(?!.*\bFix\s+Action\b)(?!.*\bApplies\s+To\b).*$
 - **Message**: validations.md lacks the template layout or a required key (Id, Severity, Type, Pattern, Message, Fix Action, Applies To).
-- **Fix Action**: Restructure validations.md from `templates/validations_template.md`.
+- **Fix Action**: Restructure validations.md from `templates/validations-template.md`.
 - **Applies To**:
     - *validations.md
 
@@ -120,7 +146,7 @@ This document defines the validations used by skill-creator.
 - **Severity**: error
 - **Type**: schema
 - **Pattern**: interactions.md missing `## Interaction Rules`, `## Execution Flow`, or `## Handoff`; a phase heading whose number is other than two digits (`### Phase 03: Name`); a phase block missing Objective, Agent Action, Human Gate/Intervention, Proceed When, or Pause When; a Handoff missing The Completion State or Exception/Fallback Handoff.
-- **Message**: interactions.md departs from `templates/interactions_template.md`.
+- **Message**: interactions.md departs from `templates/interactions-template.md`.
 - **Fix Action**: Add the missing section, field, or two-digit phase number per the template.
 - **Applies To**:
     - *interactions.md
@@ -132,12 +158,12 @@ This document defines the validations used by skill-creator.
 - **Id**: skill-reference-field-enums
 - **Severity**: error
 - **Type**: schema
-- **Pattern**: A validations.md entry with Severity outside {error, warning} or Type outside {regex, schema, semantic, syntax}; a sharp_edges.md entry with Severity outside {critical, high, medium, low}.
+- **Pattern**: A validations.md entry with Severity outside {error, warning} or Type outside {regex, schema, semantic, syntax}; a sharp-edges.md entry with Severity outside {critical, high, medium, low}.
 - **Message**: A Severity or Type value falls outside its allowed set.
 - **Fix Action**: Replace it with the closest allowed value (a judgment rule becomes `semantic`; a structural check becomes `schema`).
 - **Applies To**:
     - *validations.md
-    - *sharp_edges.md
+    - *sharp-edges.md
 
 ---
 
@@ -148,7 +174,7 @@ This document defines the validations used by skill-creator.
 - **Type**: semantic
 - **Pattern**: Skill files containing mid-task prompts, multi-turn confirmation, approval gates, or gated state transitions with no `references/interactions.md`; or an interactions.md in a skill with none of these.
 - **Message**: interactions.md exists exactly when the skill has human-in-the-loop behavior.
-- **Fix Action**: Add it from `templates/interactions_template.md`, move embedded interaction logic into it, and add the For Interacting bullet — or remove it from a skill with no interaction loop.
+- **Fix Action**: Add it from `templates/interactions-template.md`, move embedded interaction logic into it, and add the For Interacting bullet — or remove it from a skill with no interaction loop.
 - **Applies To**:
     - SKILL.md
     - references/*.md

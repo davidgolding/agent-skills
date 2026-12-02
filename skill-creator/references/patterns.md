@@ -11,7 +11,7 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ```
     Metadata:  description in frontmatter
     Core:      SKILL.md with Mandate, Principles, Reference System Usage
-    Resources: references/patterns.md, sharp_edges.md, validations.md, interactions.md (conditional)
+    Resources: references/patterns.md, sharp-edges.md, validations.md, interactions.md (conditional)
 ```
 
 ---
@@ -27,7 +27,7 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ---
 
 - **Name**: Standardized Skill Structure
-- **Description**: Generate every skill as exactly `SKILL.md`, `references/patterns.md`, `references/sharp_edges.md`, `references/validations.md`, and — when the skill has human-in-the-loop behavior — `references/interactions.md`, each built from its file in `templates/` and passing the structure rules in `references/validations.md`. Route every pattern, failure mode, rule, and phase into its reference file so it loads only when the agent reaches that state.
+- **Description**: Generate every skill as exactly `SKILL.md`, `references/patterns.md`, `references/sharp-edges.md`, `references/validations.md`, and — when the skill has human-in-the-loop behavior — `references/interactions.md`, each built from its file in `templates/`, named per `skill-kebab-case-file-names`, and passing the structure rules in `references/validations.md`. Route every pattern, failure mode, rule, and phase into its reference file so it loads only when the agent reaches that state.
 - **When**: Drafting or editing any skill's files in Phase 08.
 - **Example**:
 ```
@@ -40,15 +40,15 @@ This document defines the patterns and anti-patterns used by skill-creator.
         You must ground your responses in the provided reference files, treating them as the source of truth for this domain:
 
         - **For Creation:** Always consult **`references/patterns.md`**. This file dictates *how* things should be built. Ignore generic approaches if a specific pattern exists here.
-        - **For Diagnosis:** Always consult **`references/sharp_edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
+        - **For Diagnosis:** Always consult **`references/sharp-edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
         - **For Review:** Always consult **`references/validations.md`**. This contains the strict rules and constraints. Use it to validate user inputs objectively.
         - **For Interacting:** Always consult **`references/interactions.md`**. This file governs human-in-the-loop checkpoints, approval gates, and handoffs.   <- only with interactions.md
 
         **Note:** If a user's request conflicts with the guidance in these files, politely correct them using the information provided in the references.
 
     Template fields beyond the obvious (fill from the requirements; separate entries with ---):
-      [NAME]           Title Case in patterns.md and interactions.md; kebab-case in sharp_edges.md and validations.md; [SHORT_NAME] kebab-case
-      sharp_edges.md   [SEVERITY] critical|high|medium|low; [DETECTION] natural-language description of what to detect
+      [NAME]           Title Case in patterns.md and interactions.md; kebab-case in sharp-edges.md and validations.md; [SHORT_NAME] kebab-case
+      sharp-edges.md   [SEVERITY] critical|high|medium|low; [DETECTION] natural-language description of what to detect
       validations.md   [SEVERITY] error|warning; [TYPE] regex (pattern on file text) | schema (structure, fields, enums, lengths) |
                        semantic (judgment) | syntax (well-formedness); several [PATTERN] or [APPLIES] values as nested bullets
       interactions.md  [PHASE_NUMBER] two digits, sub-steps labeled NN.N; [HUMAN_GATE] "None; this phase runs autonomously." when ungated
@@ -111,11 +111,11 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ---
 
 - **Name**: Cleared Bundled File: templates/
-- **Description**: skill-creator keeps `templates/patterns_template.md`, `templates/sharp_edges_template.md`, `templates/validations_template.md`, and `templates/interactions_template.md`, since each is the single owner of a generated file's layout and loads only while drafting.
+- **Description**: skill-creator keeps `templates/patterns-template.md`, `templates/sharp-edges-template.md`, `templates/validations-template.md`, and `templates/interactions-template.md`, since each is the single owner of a generated file's layout and loads only while drafting.
 - **When**: Writing the matching generated file in Phase 08.2.
 - **Example**:
 ```
-    Writing references/sharp_edges.md -> read templates/sharp_edges_template.md and fill it from the requirements.
+    Writing references/sharp-edges.md -> read templates/sharp-edges-template.md and fill it from the requirements.
 ```
 
 ---
