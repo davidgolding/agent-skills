@@ -1,6 +1,8 @@
-# Personal Trainer Sharp Edges
+# Sharp Edges
 
 This document defines the sharp edges used by personal-trainer.
+
+---
 
 ## Missed Red Flag
 
@@ -77,3 +79,43 @@ This document defines the sharp edges used by personal-trainer.
 - **Solution**: Check every prescribed movement against `profile.toon`'s contraindications before presenting a session, selecting safe alternative movement patterns per `references/patterns.md`.
 - **Symptoms**: The user reports acute pain or aggravation of a documented injury following a prescribed session.
 - **Detection Pattern**: A session prescription contains a movement pattern matching an entry in `profile.toon`'s contraindications list.
+
+---
+
+## Web Directory Loop
+
+- **Id**: web-directory-loop
+- **Summary**: On a web chat host, the skill asks where to save the training files and repeats the question after every answer, so nothing is ever persisted.
+- **Severity**: high
+- **Situation**: The skill runs on gemini.google.com, claude.ai, or chatgpt.com, and disk-mode Directory Resolution reaches its "Ask" step inside a sandbox that resets between conversations.
+- **Why**: A directory in a resetting sandbox cannot hold the record past the conversation, so no answer the user gives can satisfy the question.
+- **Solution**: Resolve the storage mode first per Storage-Mode Resolution in `references/schemas.md`; in web mode, read the Workspace record or a supplied record and hand back the full record when a write cannot happen.
+- **Symptoms**: The user is asked for a save location more than once, or a new conversation finds no profile right after onboarding.
+- **Detection Pattern**: A web-host session in which the agent asks for a directory, folder, or file path for the training data.
+
+---
+
+## Partial Hand-off
+
+- **Id**: partial-hand-off
+- **Summary**: A web-mode write fails and the skill hands back only the changed rows or a diff, so the next conversation cannot rebuild the record.
+- **Severity**: high
+- **Situation**: A workout report is logged on a host whose connector cannot append to the Sheet, and the reply shows just the new log row.
+- **Why**: The user saves what they are given; anything missing from the hand-off is lost when the conversation ends.
+- **Solution**: Hand back all four documents, complete and updated, in one block per the Full-Record Hand-off section of `references/schemas.md`, and say the record is unsaved until saved.
+- **Symptoms**: A later session finds a profile with no program, or a log missing earlier rows.
+- **Detection Pattern**: A web-mode reply after a failed or unavailable write that lacks any of the `profile.toon`, `program.toon`, `log.toon`, or `measurements.toon` sections.
+
+---
+
+## Workspace Schema Drift
+
+- **Id**: workspace-schema-drift
+- **Summary**: The Workspace Sheet or Doc departs from the TOON layout, so web and disk records stop matching and rules keyed to column names misread the data.
+- **Severity**: medium
+- **Situation**: A Sheet tab is created with renamed, reordered, or extra columns, or the Doc's profile is rewritten as prose rather than TOON.
+- **Why**: The Workspace record is a projection of the single TOON schema; once it drifts, hand-offs and reads translate between two layouts.
+- **Solution**: Create and write tabs with the exact header rows and the Doc with the exact `profile.toon` and `program.toon` sections listed in `references/schemas.md`.
+- **Symptoms**: Autoregulation reads the wrong column, or a hand-off built from the Sheet fails to parse as TOON.
+- **Detection Pattern**: A Sheet tab whose header row differs from the Workspace Record table in `references/schemas.md`, or a Doc section that is not valid TOON.
+

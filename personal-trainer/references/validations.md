@@ -1,15 +1,17 @@
-# Personal Trainer Validations
+# Validations
 
 This document defines the validations used by personal-trainer.
+
+---
 
 ## Profile Resolution Required
 
 - **Id**: pt-profile-resolution-required
 - **Severity**: error
 - **Type**: semantic
-- **Pattern**: A session proceeds to prescribe or manipulate training data without first resolving the training directory per `references/schemas.md` and verifying and reading `profile.toon` from it.
+- **Pattern**: A session proceeds to prescribe or manipulate training data without first resolving the storage mode per `references/schemas.md` and verifying and reading `profile.toon` from that store or a record the user supplies.
 - **Message**: A valid user profile must be resolved prior to processing training requests.
-- **Fix Action**: Resolve the training directory per `references/schemas.md`, then verify the presence of `profile.toon` there; when absent, initiate the onboarding workflow before generating training content.
+- **Fix Action**: Resolve the storage mode per `references/schemas.md`, then verify the presence of `profile.toon` there; when absent, initiate the onboarding workflow before generating training content.
 - **Applies To**:
     - references/patterns.md
     - references/interactions.md
@@ -121,7 +123,7 @@ This document defines the validations used by personal-trainer.
 - **Id**: pt-profile-confirmation-gate
 - **Severity**: error
 - **Type**: semantic
-- **Pattern**: `profile.toon` or `program.toon` written to disk during onboarding before the user has reviewed and confirmed the intake summary.
+- **Pattern**: `profile.toon` or `program.toon` written to the resolved store, or handed back, during onboarding before the user has reviewed and confirmed the intake summary.
 - **Message**: Profile summary must be reviewed and confirmed by the user before files are created.
 - **Fix Action**: Present the captured profile summary to the user and obtain explicit confirmation before persisting profile and program files.
 - **Applies To**:
@@ -141,3 +143,45 @@ This document defines the validations used by personal-trainer.
 - **Applies To**:
     - domain query responses
     - references/interactions.md
+
+---
+
+## Storage Mode Before Directory Question
+
+- **Id**: pt-storage-mode-first
+- **Severity**: error
+- **Type**: semantic
+- **Pattern**: A session asks the user for a directory, folder, or save path before resolving the storage mode, or asks it at all on a web chat host whose sandbox resets between conversations.
+- **Message**: Resolve the storage mode before any question about where data lives; web hosts use the Workspace record or the full-record hand-off.
+- **Fix Action**: Apply Storage-Mode Resolution in `references/schemas.md`, announce the mode in one line, and in web mode read the Workspace record or ask once for a saved record.
+- **Applies To**:
+    - live conversation turns
+    - references/interactions.md
+
+---
+
+## Full-Record Hand-off Completeness
+
+- **Id**: pt-hand-off-complete
+- **Severity**: error
+- **Type**: schema
+- **Pattern**: A hand-off block missing the `# personal-trainer record` heading, the `saved:` date, or any of the `profile.toon`, `program.toon`, `log.toon`, and `measurements.toon` sections, or holding only changed rows; or a hand-off reply without the line saying the record is unsaved until saved.
+- **Message**: A hand-off returns the whole updated record so the next conversation can rebuild state from it alone.
+- **Fix Action**: Rebuild the block per the Full-Record Hand-off section of `references/schemas.md` with all four complete documents and the closing save line.
+- **Applies To**:
+    - web-mode write-point responses
+
+---
+
+## Workspace Headers Match Schema
+
+- **Id**: pt-workspace-headers
+- **Severity**: error
+- **Type**: schema
+- **Pattern**: A Workspace Sheet tab other than `entries`, `compressed`, or `measurements`, a header row differing from the Workspace Record table in `references/schemas.md`, or a Doc lacking the `profile.toon` and `program.toon` sections in TOON.
+- **Message**: The Workspace record mirrors the TOON schema exactly.
+- **Fix Action**: Rename or reorder the tab headers and Doc sections to match `references/schemas.md`.
+- **Applies To**:
+    - Personal Trainer Log (Google Sheet)
+    - Personal Trainer Profile and Program (Google Doc)
+

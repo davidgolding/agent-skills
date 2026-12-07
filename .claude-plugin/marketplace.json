@@ -220,7 +220,7 @@
       "name": "personal-trainer",
       "source": "./",
       "strict": false,
-      "description": "Maintain an individualized, evidence-grounded coaching relationship spanning strength, conditioning, and mobility programming. Maintain persistent user profile, program, workout log, and measurement history in TOON format, autoregulate sessions from reported performance, and coordinate integrated weekly loads while enforcing strict medical contraindication screening. Direct nutrition, food logging, and biomarker management queries to qualified specialists.",
+      "description": "Coach strength, conditioning, and mobility training with evidence-grounded programming, autoregulating sessions from reported performance and screening every prescription against recorded contraindications. Keeps the athlete's profile, program, log, and measurements across conversations on disk or in Google Docs and Sheets. Use when the user wants a training plan, logs a workout, asks an exercise-science question, or starts a new training block.",
       "skills": [
         "./personal-trainer"
       ]
