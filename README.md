@@ -50,4 +50,5 @@ Then install any skill:
 /plugin install skill-auditor --marketplace davidgolding/agent-skills
 /plugin install skill-creator --marketplace davidgolding/agent-skills
 /plugin install spanish-practice --marketplace davidgolding/agent-skills
+/plugin install writing-mentor --marketplace davidgolding/agent-skills
 ```
