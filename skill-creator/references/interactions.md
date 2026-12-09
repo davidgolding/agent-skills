@@ -21,14 +21,15 @@ This document defines the interaction flow used by skill-creator.
 ### Phase 00: Route the Request
 
 - **Objective**: Send the request down the one route that fits before any other phase runs.
-- **Agent Action**: Take the request from the invoking message; when it carries none, ask: "What skill would you like to build together? Describe the feature, ability, or agentic workflow you have in mind." Then classify it:
+- **Agent Action**: First load learnings per `references/learnings.md` (Storage, then Reading). Take the request from the invoking message; when it carries none, ask: "What skill would you like to build together? Describe the feature, ability, or agentic workflow you have in mind." Then classify it:
   - *Brainstorm* — create a skill, or materially change one, whose contents are not yet fully specified → Phase 01.
   - *Measure* — evals, benchmarks, trigger testing, or description tuning on an existing skill → Phase 09.
-  - *Direct* — a factual question, or one change whose exact edit the user stated → answer it; for an edit, show the change, end the turn for approval, apply it, run the Validation Pass on the edited file, and end.
+  - *Direct* — a factual question, or one change whose exact edit the user stated → answer it; for an edit, show the change, end the turn for approval, apply it, run the Validation Pass on the edited file, and go to Phase 10.
+  - *Learning retrofit* (Direct) — adding the Learning apparatus to an existing skill → show the planned additions: `references/learnings.md` from `templates/learnings-template.md`, `scripts/locate-learnings.sh` copied from this skill's `scripts/`, the For Learning bullet and Learnings First principle from the Standardized Skill Structure pattern, and the `Cleared Bundled File: scripts/` pattern; end the turn for approval, apply them, run the Validation Pass on each changed file, and go to Phase 10.
   Classify a request that fits both Measure and Brainstorm as Brainstorm; the closing summary then recommends Phase 09.
-- **Human Gate/Intervention**: The description question when the request is empty; the Direct edit approval; Rule 9 when the request questions the container itself.
+- **Human Gate/Intervention**: The description question when the request is empty; the Direct edit or retrofit approval; Rule 9 when the request questions the container itself.
 - **Proceed When**: A route is chosen.
-- **Pause When**: The description question or the Direct edit approval is pending.
+- **Pause When**: The description question or the Direct edit or retrofit approval is pending.
 
 ### Phase 01: Resume and Carry Forward
 
@@ -126,7 +127,7 @@ This document defines the interaction flow used by skill-creator.
     - **More clarifying questions** — back to Phase 03.3, then Phases 05 and 07 again to update the synthesis and the document, then this menu.
     - **Cancel and clean up** — delete the document and end.
     Use the blocking question tool when the option count fits its cap; otherwise list the options in chat with "Pick a number or describe what you want." Match a typed number against the list as rendered, and treat free-form text that matches no option as clarification. Open with `Brainstorm complete.` and `Requirements: <absolute path>`; when the user pauses on open questions, open with the paused summary from 08.3, whose override sentence stays because hiding the draft option withholds only the recommendation.
-  - *08.2 Draft.* Write the skill's files per the Standardized Skill Structure pattern from the requirements document or the brief, record any file the user cleared per the Gated Bundled Files pattern, run the Validation Pass on every generated file, then delete the document by its exact path.
+  - *08.2 Draft.* Write the skill's files per the Standardized Skill Structure pattern from the requirements document or the brief, including `references/learnings.md` and `scripts/locate-learnings.sh`, record any file the user cleared per the Gated Bundled Files pattern, run the Validation Pass on every generated file, then delete the document by its exact path.
   - *08.3 Closing summary.* Completed: `Skill creation complete!`, the files created or updated, `Key decisions:` as bullets, any `Unresolved validations:` from the Validation Pass, `Recommended next step: measure the skill (Phase 09).`, and `Temporary requirements cleaned up.` Paused: `Brainstorm paused.`, `Requirements: <absolute path>`, `Drafting is held on:` with the open questions, and `Say the word and I'll proceed anyway, recording each as an assumption or a question deferred to drafting.` Cancelled: `Session cancelled. Temporary requirements cleaned up.`
 - **Human Gate/Intervention**: The menu, through the blocking question tool.
 - **Proceed When**: Draft — the Validation Pass is done, the summary is shown, and the document is deleted; Cancel — the document is deleted.
@@ -140,7 +141,15 @@ This document defines the interaction flow used by skill-creator.
 - **Proceed When**: The user approves the set or a round's changes.
 - **Pause When**: Approval is pending. End the phase with the latest report as final when the user says to stop, when a round shows no recurring failure, or when the user's reply to a round gives no feedback on it.
 
+### Phase 10: Capture and Promote Learnings
+
+- **Objective**: Leave this skill's memory bank holding every lesson the run surfaced, and offer to carry confirmed lessons into the reference files.
+- **Agent Action**: Run at the end of every route and on a cancel or pause. Review the run for departures per Capture in `references/learnings.md` — corrections, failed validations, overridden gates, failed evals, workarounds, or components worth enhancing in skill-creator itself — and write or update entries as Capture directs. Then, for each entry that became confirmed, run Promotion: show the edit to skill-creator's own file and end the turn for approval. Record only lessons about skill-creator's own components, since a skill under edit keeps its own memory bank for its own runs.
+- **Human Gate/Intervention**: The promotion approval, one confirmed entry per turn.
+- **Proceed When**: Capture is written and every confirmed entry is promoted, declined, or held for the next attended run.
+- **Pause When**: A promotion approval is pending.
+
 ## Handoff
 
-- **The Completion State**: Brainstorm route — Phase 08's Proceed When holds. Measure route — the user has the final eval report. Direct route — the answer is given, or the approved edit is applied and validated.
-- **Exception/Fallback Handoff**: On cancel, delete the requirements document by its exact path, show the cancelled summary from Phase 08.3, and end the turn. On a pause, keep the document, show the paused summary, and end the turn.
+- **The Completion State**: Brainstorm route — Phase 08's Proceed When holds. Measure route — the user has the final eval report. Direct route — the answer is given, or the approved edit or retrofit is applied and validated. Every route then ends when Phase 10's Proceed When holds.
+- **Exception/Fallback Handoff**: On cancel, delete the requirements document by its exact path, run Phase 10's capture, show the cancelled summary from Phase 08.3, and end the turn. On a pause, keep the document, run Phase 10's capture, show the paused summary, and end the turn. With no writable memory bank folder, list the run's learnings in the closing output per Storage step 8 in `references/learnings.md`.

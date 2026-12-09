@@ -5,13 +5,14 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ## Patterns
 
 - **Name**: Three-Layer Loading Pattern
-- **Description**: Split a skill into three layers that load in sequence: frontmatter metadata (always indexed), the `SKILL.md` body (loaded on trigger), and the reference files (loaded when the agent reaches the state each governs).
+- **Description**: Split a skill into three layers that load in sequence: frontmatter metadata (always indexed), the `SKILL.md` body (loaded on trigger), and the reference files (loaded when the agent reaches the state each governs). `references/learnings.md` loads first among the reference files, and the memory bank it locates stays outside the skill, read header-first so its cost stays bounded.
 - **When**: Designing any skill, so each invocation carries only the context its current layer needs.
 - **Example**:
 ```
     Metadata:  description in frontmatter
     Core:      SKILL.md with Mandate, Principles, Reference System Usage
-    Resources: references/patterns.md, sharp-edges.md, validations.md, interactions.md (conditional)
+    Resources: references/learnings.md (first), patterns.md, sharp-edges.md, validations.md, interactions.md (conditional)
+    Memory:    <storage root>/<skill-name>/memory-bank.md, outside the skill and the project
 ```
 
 ---
@@ -27,7 +28,7 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ---
 
 - **Name**: Standardized Skill Structure
-- **Description**: Generate every skill as exactly `SKILL.md`, `references/patterns.md`, `references/sharp-edges.md`, `references/validations.md`, and — when the skill has human-in-the-loop behavior — `references/interactions.md`, each built from its file in `templates/`, named per `skill-kebab-case-file-names`, and passing the structure rules in `references/validations.md`. Route every pattern, failure mode, rule, and phase into its reference file so it loads only when the agent reaches that state.
+- **Description**: Generate every skill as exactly `SKILL.md`, `references/learnings.md`, `references/patterns.md`, `references/sharp-edges.md`, `references/validations.md`, `scripts/locate-learnings.sh` (copied unchanged from skill-creator's own `scripts/`), and — when the skill has human-in-the-loop behavior — `references/interactions.md`, each reference file built from its file in `templates/`, named per `skill-kebab-case-file-names`, and passing the structure rules in `references/validations.md`. Route every pattern, failure mode, rule, and phase into its reference file so it loads only when the agent reaches that state.
 - **When**: Drafting or editing any skill's files in Phase 08.
 - **Example**:
 ```
@@ -35,10 +36,12 @@ This document defines the patterns and anti-patterns used by skill-creator.
       Frontmatter: name, description (Assertive Trigger Description; YAML-safe per skill-frontmatter-valid-yaml)
       # <Skill Name in Title Case>
       ## Mandate               one task-framed paragraph (Task-Criteria Mandate)
-      ## Principles            "- **Bold Name**: principle", ordered core objective -> efficiency -> gatekeeping -> downstream-governing
+      ## Principles            "- **Bold Name**: principle", ordered core objective -> efficiency -> gatekeeping -> downstream-governing, ending with, verbatim:
+        - **Learnings First**: Before acting on a request, read this skill's memory bank per `references/learnings.md` as advisory context, with the reference files governing any conflict, and record each qualifying departure there before the run ends.
       ## Reference System Usage, verbatim:
         You must ground your responses in the provided reference files, treating them as the source of truth for this domain:
 
+        - **For Learning:** Always consult **`references/learnings.md`** first. This file locates the skill's memory bank outside the skill and the project, and governs reading, recording, and promoting learnings.
         - **For Creation:** Always consult **`references/patterns.md`**. This file dictates *how* things should be built. Ignore generic approaches if a specific pattern exists here.
         - **For Diagnosis:** Always consult **`references/sharp-edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
         - **For Review:** Always consult **`references/validations.md`**. This contains the strict rules and constraints. Use it to validate user inputs objectively.
@@ -52,6 +55,8 @@ This document defines the patterns and anti-patterns used by skill-creator.
       validations.md   [SEVERITY] error|warning; [TYPE] regex (pattern on file text) | schema (structure, fields, enums, lengths) |
                        semantic (judgment) | syntax (well-formedness); several [PATTERN] or [APPLIES] values as nested bullets
       interactions.md  [PHASE_NUMBER] two digits, sub-steps labeled NN.N; [HUMAN_GATE] "None; this phase runs autonomously." when ungated
+      learnings.md     fill only [NAME] and [SHORT_NAME]; every other line stays as the template has it (skill-learnings-template-match)
+      patterns.md      include the Cleared Bundled File: scripts/ entry from the template unchanged
 ```
 
 ---
@@ -89,7 +94,7 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ---
 
 - **Name**: Conditional Interactions File
-- **Description**: Generate `references/interactions.md` only when the requirements show human-in-the-loop behavior — mid-task prompts, multi-turn confirmation, approval gates, or gated state transitions — and add its "For Interacting" bullet to Reference System Usage.
+- **Description**: Generate `references/interactions.md` only when the requirements show human-in-the-loop behavior — mid-task prompts, multi-turn confirmation, approval gates, or gated state transitions — and add its "For Interacting" bullet to Reference System Usage. The promotion gate in `references/learnings.md` belongs to that file and counts toward neither side of this test.
 - **When**: Choosing the generated skill's file set in Phase 08.
 - **Example**:
 ```
@@ -100,7 +105,7 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ---
 
 - **Name**: Gated Bundled Files
-- **Description**: Keep a skill to `SKILL.md` and its reference files from Standardized Skill Structure. Propose any further reference file or a `scripts/` entry only with a technical justification — logic that prose cannot express reliably, or content that measurably bloats a core file — and create it only after the user explicitly clears it. Record each cleared file in the skill's own `patterns.md` as a pattern named `Cleared Bundled File: <path>`, whose Description gives the justification and whose When says when to load or run it, so the clearance outlives the requirements document. Invoke a cleared script with the skill directory set inline in the same command, since the shell starts in the user's project and variables reset between calls, and choose the interpreter by test execution, since a name on PATH can be a stub.
+- **Description**: Keep a skill to `SKILL.md`, its reference files, and the storage probe script from Standardized Skill Structure. Propose any further reference file or `scripts/` entry only with a technical justification — logic that prose cannot express reliably, or content that measurably bloats a core file — and create it only after the user explicitly clears it. Record each cleared file in the skill's own `patterns.md` as a pattern named `Cleared Bundled File: <path>`, whose Description gives the justification and whose When says when to load or run it, so the clearance outlives the requirements document. Invoke a cleared script with the skill directory set inline in the same command, since the shell starts in the user's project and variables reset between calls, and choose the interpreter by test execution, since a name on PATH can be a stub.
 - **When**: Behavior converges across eval runs into a repeated command sequence, or a reference file outgrows its role.
 - **Example**:
 ```
@@ -111,11 +116,21 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ---
 
 - **Name**: Cleared Bundled File: templates/
-- **Description**: skill-creator keeps `templates/patterns-template.md`, `templates/sharp-edges-template.md`, `templates/validations-template.md`, and `templates/interactions-template.md`, since each is the single owner of a generated file's layout and loads only while drafting.
+- **Description**: skill-creator keeps `templates/learnings-template.md`, `templates/patterns-template.md`, `templates/sharp-edges-template.md`, `templates/validations-template.md`, and `templates/interactions-template.md`, since each is the single owner of a generated file's layout and loads only while drafting.
 - **When**: Writing the matching generated file in Phase 08.2.
 - **Example**:
 ```
     Writing references/sharp-edges.md -> read templates/sharp-edges-template.md and fill it from the requirements.
+```
+
+---
+
+- **Name**: Cleared Bundled File: scripts/
+- **Description**: Every skill keeps `scripts/locate-learnings.sh`, the storage probe fallback, cleared by the PEV-M standard itself: shell logic settles a writable memory bank folder deterministically on hosts where the prose steps in `references/learnings.md` cannot, and skill-creator's copy is the one every skill's copy matches.
+- **When**: Storage step 6 in `references/learnings.md` calls for the fallback.
+- **Example**:
+```
+    SKILL_DIR="<absolute path of the folder holding this SKILL.md>"; SH="$(for c in sh bash dash; do "$c" -c ':' 2>/dev/null && { echo "$c"; break; }; done)"; "$SH" "$SKILL_DIR/scripts/locate-learnings.sh" skill-creator
 ```
 
 ---
@@ -153,7 +168,7 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ---
 
 - **Name**: Behavioral Legibility ("No Surprise")
-- **Description**: Show planned commands and file changes before running them, and obtain confirmation before any mutating command or side effect.
+- **Description**: Show planned commands and file changes before running them, and obtain confirmation before any mutating command or side effect. Writes inside the skill's own memory bank folder per `references/learnings.md` are the one exemption, since they stay outside the workspace and change no reviewed file; promotion edits stay gated.
 - **When**: Acting on the user's workspace.
 - **Example**:
 ```

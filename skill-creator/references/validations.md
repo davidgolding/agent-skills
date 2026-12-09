@@ -15,7 +15,8 @@ This document defines the validations used by skill-creator.
     - (?s)^(?!.*^#\s+[A-Za-z\s\-]+).*$
     - (?s)^(?!.*##\s+Mandate\b.*##\s+Principles\b.*##\s+Reference\s+System\s+Usage\b).*$
     - (?s)^(?!.*ground\s+your\s+responses?\s+in\s+the\s+provided\s+reference\s+files).*$
-- **Message**: SKILL.md lacks the template layout: name and description frontmatter, a level-1 title, and the level-2 headings Mandate, Principles, and Reference System Usage in that order.
+    - (?s)^(?!.*\*\*Learnings\s+First\*\*).*$
+- **Message**: SKILL.md lacks the template layout: name and description frontmatter, a level-1 title, the level-2 headings Mandate, Principles, and Reference System Usage in that order, and the Learnings First principle.
 - **Fix Action**: Restructure SKILL.md per the Standardized Skill Structure pattern, including the verbatim grounding block and one bullet per reference file.
 - **Applies To**:
     - SKILL.md
@@ -31,8 +32,9 @@ This document defines the validations used by skill-creator.
     - (?s)^(?!.*references/patterns\.md).*$
     - (?s)^(?!.*references/sharp-edges\.md).*$
     - (?s)^(?!.*references/validations\.md).*$
-- **Message**: SKILL.md omits a Reference System Usage link to one of the three core reference files.
-- **Fix Action**: Add the missing bullet from the verbatim Reference System Usage block, plus the For Interacting bullet when the skill has `references/interactions.md`.
+    - (?s)^(?!.*references/learnings\.md).*$
+- **Message**: SKILL.md omits a Reference System Usage link to one of the four core reference files.
+- **Fix Action**: Add the missing bullet from the verbatim Reference System Usage block (For Learning first), plus the For Interacting bullet when the skill has `references/interactions.md`.
 - **Applies To**:
     - SKILL.md
 
@@ -43,11 +45,38 @@ This document defines the validations used by skill-creator.
 - **Id**: skill-reference-file-set
 - **Severity**: error
 - **Type**: schema
-- **Pattern**: A skill folder holding any file other than `SKILL.md`, `references/patterns.md`, `references/sharp-edges.md`, `references/validations.md`, and `references/interactions.md`, with no `Cleared Bundled File: <path>` pattern for it in the skill's `references/patterns.md`; or a missing core reference file.
-- **Message**: Skills hold SKILL.md and the four standard reference files; anything further needs the user's recorded clearance.
-- **Fix Action**: Fold the extra content into its owning reference file, or obtain and record clearance per the Gated Bundled Files pattern.
+- **Pattern**: A skill folder holding any file other than `SKILL.md`, `references/learnings.md`, `references/patterns.md`, `references/sharp-edges.md`, `references/validations.md`, `references/interactions.md`, and `scripts/locate-learnings.sh`, with no `Cleared Bundled File: <path>` pattern for it in the skill's `references/patterns.md`; or a missing core reference file (`learnings.md`, `patterns.md`, `sharp-edges.md`, `validations.md`) or a missing `scripts/locate-learnings.sh`.
+- **Message**: Skills hold SKILL.md, the five standard reference files, and the storage probe script; anything further needs the user's recorded clearance.
+- **Fix Action**: Fold the extra content into its owning reference file, or obtain and record clearance per the Gated Bundled Files pattern; supply a missing learnings file or probe script by the Learning retrofit (Phase 00, Direct).
 - **Applies To**:
     - *
+
+---
+
+## Learnings Template Match
+
+- **Id**: skill-learnings-template-match
+- **Severity**: error
+- **Type**: schema
+- **Pattern**: A skill's `references/learnings.md` that differs from skill-creator's `templates/learnings-template.md` once `[NAME]` is replaced by the skill's Title Case name and `[SHORT_NAME]` by its folder name; or a `scripts/locate-learnings.sh` that differs from skill-creator's `scripts/locate-learnings.sh`.
+- **Message**: Every skill's learnings procedure and probe script match skill-creator's copies, so memory banks stay readable across skills and one fix reaches them all.
+- **Fix Action**: Regenerate the file from skill-creator's copy, filling only the two name slots, and move any skill-specific lesson into the memory bank or the reference file it amends.
+- **Applies To**:
+    - references/learnings.md
+    - scripts/locate-learnings.sh
+
+---
+
+## Memory Bank Layout
+
+- **Id**: learnings-memory-bank-layout
+- **Severity**: error
+- **Type**: schema
+- **Pattern**: A `memory-bank.md` whose first heading is other than `# <Skill Name> Learnings`; an entry missing Id, Target, Kind, Observation, Evidence, Proposed Change, Status, Recurrences, First Seen, or Last Seen; a Target naming a component other than mandate, principle, pattern, anti-pattern, sharp edge, validation, or interaction; a Kind outside {new, amend, retire}; a Status outside {candidate, confirmed, stale}; two entries sharing an Id.
+- **Message**: The memory bank departs from the Memory Bank Format in `references/learnings.md`.
+- **Fix Action**: Restore the missing key or allowed value from the Memory Bank Format, and merge entries that share an Id per Capture step 4.
+- **Applies To**:
+    - memory-bank.md
 
 ---
 
@@ -172,7 +201,7 @@ This document defines the validations used by skill-creator.
 - **Id**: skill-interactions-conditional
 - **Severity**: warning
 - **Type**: semantic
-- **Pattern**: Skill files containing mid-task prompts, multi-turn confirmation, approval gates, or gated state transitions with no `references/interactions.md`; or an interactions.md in a skill with none of these.
+- **Pattern**: Skill files containing mid-task prompts, multi-turn confirmation, approval gates, or gated state transitions with no `references/interactions.md`; or an interactions.md in a skill with none of these. Count the promotion gate in `references/learnings.md` toward neither case, since that file owns it.
 - **Message**: interactions.md exists exactly when the skill has human-in-the-loop behavior.
 - **Fix Action**: Add it from `templates/interactions-template.md`, move embedded interaction logic into it, and add the For Interacting bullet — or remove it from a skill with no interaction loop.
 - **Applies To**:
@@ -438,7 +467,7 @@ This document defines the validations used by skill-creator.
     - (?i)\b(?:run|execute|apply|modify)\s+(?:without\s+asking|directly|silently|automatically)\b
     - (?i)\bdo\s+not\s+(?:ask|prompt|confirm)\b
 - **Message**: Instructions direct commands or modifications to run without user confirmation.
-- **Fix Action**: State that the agent explains the action and obtains consent before mutating commands or file changes.
+- **Fix Action**: State that the agent explains the action and obtains consent before mutating commands or file changes. Keep a match that describes only writes inside the skill's own memory bank folder per `references/learnings.md`, since the Behavioral Legibility pattern exempts them.
 - **Applies To**:
     - SKILL.md
     - references/*.md
