@@ -239,6 +239,16 @@ This document defines the patterns and anti-patterns used by writing-mentor.
 
 ---
 
+- **Name**: Cleared Bundled File: scripts/
+- **Description**: Every skill keeps `scripts/locate-learnings.sh`, the storage probe fallback, cleared by the PEV-M standard itself: shell logic settles a writable memory bank folder deterministically on hosts where the prose steps in `references/learnings.md` cannot, and skill-creator's copy is the one every skill's copy matches.
+- **When**: Storage step 6 in `references/learnings.md` calls for the fallback.
+- **Example**:
+```
+    SKILL_DIR="<absolute path of the folder holding this SKILL.md>"; SH="$(for c in sh bash dash; do "$c" -c ':' 2>/dev/null && { echo "$c"; break; }; done)"; "$SH" "$SKILL_DIR/scripts/locate-learnings.sh" writing-mentor
+```
+
+---
+
 ## Anti-Patterns
 
 - **Name**: Style-Manual Coaching
