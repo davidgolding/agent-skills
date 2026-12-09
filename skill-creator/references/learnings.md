@@ -1,16 +1,17 @@
 # Skill Creator Learnings Procedure
 
-This document defines the learnings procedure used by skill-creator. It matches skill-creator's `templates/learnings-template.md` with only the skill name filled in, so every skill records and reads learnings the same way.
+This document defines the learnings procedure used by skill-creator. It governs how the skill finds its memory bank, reads it, records lessons in it, and promotes confirmed lessons into the reference files.
 
 The memory bank holds lessons about this skill's own components — its mandate, principles, patterns, anti-patterns, sharp edges, validations, and interactions. It lives outside the skill folder, which reinstalls replace, and outside the user's project, which belongs to the user. Its entries are advisory: the reference files govern every conflict, and a lesson becomes binding only when it is promoted into them.
 
 ## Storage
 
-1. **Folder**: Keep the memory bank in one folder per skill, holding `memory-bank.md`, `capability-map.md`, and `persistence-marker.md`. Derive the folder from each candidate root: `<root>/skill-creator` for a root named by `AGENT_STORAGE_DIR`, by the user, or by a hint; `$HOME/.agent-skills/skill-creator` for the home folder; `<root>/agent-skills/skill-creator` for every other root.
+1. **Folder**: Keep the memory bank in one folder per skill, holding `memory-bank.md`, `capability-map.md`, and `persistence-marker.md`. Derive the folder from each candidate root: `<root>/skill-creator` for a root named by `AGENT_STORAGE_DIR`, by the user, or by a hint; `<root>/agent-skills/skill-creator` for every other root.
 2. **Candidates**: Consider roots in this order, since explicit choices outrank conventions and the temp folder is often cleared:
     - a path the user gives in the request, then `AGENT_STORAGE_DIR`;
     - a line naming `AGENT_STORAGE_DIR` followed by `=` or `:` and a path in `AGENTS.md` or `CLAUDE.md` in the working directory, its parents, or the home folder — hints, used only once the probe confirms them;
-    - `$XDG_STATE_HOME`, `$XDG_CONFIG_HOME`, `$HOME`, each folder under `/mnt`, `/workspace`, `/data`;
+    - the platform's user-data folder, since the memory bank is user data worth keeping: `$XDG_DATA_HOME` when set; otherwise `~/Library/Application Support` on macOS, `%LOCALAPPDATA%` on Windows, and `~/.local/share` elsewhere, creating it when absent;
+    - each folder under `/mnt`, then `/workspace` and `/data`, where containers mount storage;
     - `$TMPDIR`, or `/tmp` when it is unset, as the last resort.
 
    Read the working directory and the skill directory for hints only, since one is the user's project and the other is replaced on reinstall.

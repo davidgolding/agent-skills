@@ -15,7 +15,7 @@ This document defines the patterns and anti-patterns used by [SHORT_NAME].
 ---
 
 - **Name**: Cleared Bundled File: scripts/
-- **Description**: Every skill keeps `scripts/locate-learnings.sh`, the storage probe fallback, cleared by the PEV-M standard itself: shell logic settles a writable memory bank folder deterministically on hosts where the prose steps in `references/learnings.md` cannot, and skill-creator's copy is the one every skill's copy matches.
+- **Description**: This skill keeps `scripts/locate-learnings.sh`, the storage probe fallback, since shell logic settles a writable memory bank folder deterministically on hosts where the prose steps in `references/learnings.md` cannot.
 - **When**: Storage step 6 in `references/learnings.md` calls for the fallback.
 - **Example**:
 ```

@@ -61,9 +61,18 @@ if [ -n "$hints" ]; then
 fi
 
 # 3. Conventional locations, then the temp folder as a last resort.
-[ -n "${XDG_STATE_HOME:-}" ] && add conventional "$XDG_STATE_HOME" "${XDG_STATE_HOME%/}/agent-skills/$skill"
-[ -n "${XDG_CONFIG_HOME:-}" ] && add conventional "$XDG_CONFIG_HOME" "${XDG_CONFIG_HOME%/}/agent-skills/$skill"
-[ -n "${HOME:-}" ] && add conventional "$HOME" "${HOME%/}/.agent-skills/$skill"
+# The platform's user-data folder: XDG when set, else the macOS, Windows, or XDG default.
+data_root=""
+if [ -n "${XDG_DATA_HOME:-}" ]; then
+  data_root="${XDG_DATA_HOME%/}"
+elif [ "$(uname -s 2>/dev/null)" = "Darwin" ] && [ -n "${HOME:-}" ]; then
+  data_root="${HOME%/}/Library/Application Support"
+elif [ -n "${LOCALAPPDATA:-}" ]; then
+  data_root="${LOCALAPPDATA%/}"
+elif [ -n "${HOME:-}" ]; then
+  data_root="${HOME%/}/.local/share"
+fi
+[ -n "$data_root" ] && add platform "$data_root" "$data_root/agent-skills/$skill"
 for m in /mnt/*; do [ -d "$m" ] && add conventional "$m" "$m/agent-skills/$skill"; done
 [ -d /workspace ] && add conventional /workspace /workspace/agent-skills/"$skill"
 [ -d /data ] && add conventional /data /data/agent-skills/"$skill"
@@ -123,7 +132,7 @@ while IFS='|' read -r kind root folder; do
     results="$results- \`$folder\` - skipped (ephemeral)$nl"; continue
   fi
   if [ -z "$chosen" ]; then
-    if [ ! -d "$root" ]; then
+    if [ "$kind" != "platform" ] && [ ! -d "$root" ]; then
       results="$results- \`$folder\` - missing$nl"; continue
     fi
     r=$(probe "$folder")

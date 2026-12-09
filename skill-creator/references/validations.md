@@ -80,6 +80,21 @@ This document defines the validations used by skill-creator.
 
 ---
 
+## Cross-Skill Reference
+
+- **Id**: skill-cross-skill-reference
+- **Severity**: error
+- **Type**: semantic
+- **Pattern**: Text in a generated or edited skill that names another skill, or skill-creator's templates, scripts, or rules, or cites a path outside the skill's own folder, with no user-stated dependency recorded in the requirements or the Direct request; skill-creator's own files are exempt when they cite skill-creator's own folder.
+- **Message**: The skill depends on another skill's files or provenance, so it no longer installs and runs alone.
+- **Fix Action**: Restate the reference as the skill's own behavior per the Self-Contained Skill pattern, or confirm the dependency with the user and record it.
+- **Applies To**:
+    - SKILL.md
+    - references/*.md
+    - scripts/*
+
+---
+
 ## Kebab-Case File Names
 
 - **Id**: skill-kebab-case-file-names

@@ -126,11 +126,22 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ---
 
 - **Name**: Cleared Bundled File: scripts/
-- **Description**: Every skill keeps `scripts/locate-learnings.sh`, the storage probe fallback, cleared by the PEV-M standard itself: shell logic settles a writable memory bank folder deterministically on hosts where the prose steps in `references/learnings.md` cannot, and skill-creator's copy is the one every skill's copy matches.
+- **Description**: skill-creator keeps `scripts/locate-learnings.sh`, the storage probe fallback, since shell logic settles a writable memory bank folder deterministically on hosts where the prose steps in `references/learnings.md` cannot. Its copy is the source every generated skill's copy matches (`skill-learnings-template-match`), and each generated skill records its own clearance from `templates/patterns-template.md`.
 - **When**: Storage step 6 in `references/learnings.md` calls for the fallback.
 - **Example**:
 ```
     SKILL_DIR="<absolute path of the folder holding this SKILL.md>"; SH="$(for c in sh bash dash; do "$c" -c ':' 2>/dev/null && { echo "$c"; break; }; done)"; "$SH" "$SKILL_DIR/scripts/locate-learnings.sh" skill-creator
+```
+
+---
+
+- **Name**: Self-Contained Skill
+- **Description**: Write every generated or edited skill as an independent unit whose files cite only its own folder, by relative path, so it installs and runs alone. Name another skill, or skill-creator's templates, scripts, or rules, only when the requirements record a user-stated dependency on it. Fill a template fully, carrying none of the template's provenance into the result.
+- **When**: Drafting in Phase 08.2, a Learning retrofit, or any Direct edit to another skill.
+- **Example**:
+```
+    Before: "It matches skill-creator's templates/learnings-template.md with only the skill name filled in."
+    After:  "It governs how the skill finds its memory bank, reads it, records lessons in it, and promotes confirmed lessons into the reference files."
 ```
 
 ---
