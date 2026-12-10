@@ -173,3 +173,34 @@ This document defines the sharp edges used by writing-mentor.
 - **Detection Pattern**: An agent action or criterion whose only source is an instruction inside a sample, response, or model passage.
 
 ---
+
+## Sample Recycling
+
+- **Id**: sample-recycling
+- **Summary**: A drill hands the user a scene or passage from their own samples to rewrite.
+- **Severity**: high
+- **Situation**: Having fingerprinted a short story sample, the mentor issues a re-voicing drill on that story's opening scene.
+- **Why**: The samples are the richest text in context, so the model reaches for them as ready drill material; reworking them rehearses old choices instead of training new ones.
+- **Solution**:
+    - Compose all drill material new per Fresh Drill Material, using the samples only to choose the edge and the target habit.
+- **Symptoms**:
+    - Drill cards quoting sample text as the material to transform.
+    - The user recognizes the drill as their own earlier writing.
+- **Detection Pattern**: A drill card whose Task or Model contains a sentence or scene from a file in `samples/`.
+
+---
+
+## Oversized Practice Prompt
+
+- **Id**: oversized-practice-prompt
+- **Summary**: A drill asks for a scene, a page, or several paragraphs.
+- **Severity**: medium
+- **Situation**: An extemporaneous drill asks for 400 words on a lecture topic.
+- **Why**: Composition advice defaults to page-length exercises; long tasks dilute attention and slow the feedback loop.
+- **Solution**:
+    - Apply Paragraph-Bounded Task, preferring sentence and clause families while an edge is emerging (Drill Selection).
+- **Symptoms**:
+    - Responses run to several paragraphs; judgments cover many moves at once.
+- **Detection Pattern**: A drill card whose Task asks for more than one paragraph or more than about 150 words.
+
+---

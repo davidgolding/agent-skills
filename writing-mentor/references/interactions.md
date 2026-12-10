@@ -58,7 +58,7 @@ This document defines the interaction flow used by writing-mentor.
 ### Phase 05: Issue a Drill
 
 - **Objective**: Give the user the next exercise.
-- **Agent Action**: Choose the edge and drill family per Drill Selection, source any model per Model Passage Sourcing, and present a Drill Card. When an edge is steady under drill and no transfer sample has arrived for it, invite one alongside the drill. Save the card to `drills/`, then end the turn.
+- **Agent Action**: Choose the edge and drill family per Drill Selection, compose the drill's material per Fresh Drill Material, bound the task per Paragraph-Bounded Task, source any model per Model Passage Sourcing, and present a Drill Card. When an edge is steady under drill and no transfer sample has arrived for it, invite one alongside the drill. Save the card to `drills/`, then end the turn.
 - **Human Gate/Intervention**: The drill itself awaits the user's response.
 - **Proceed When**: The user responds to the drill or submits a transfer sample.
 - **Pause When**: The drill awaits a response.

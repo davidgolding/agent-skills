@@ -213,3 +213,31 @@ This document defines the validations used by writing-mentor.
     - all mentor folder files
 
 ---
+
+## Drill Material Drawn From Samples
+
+- **Id**: drill-novelty
+- **Severity**: error
+- **Type**: semantic
+- **Pattern**: A drill card whose Task, Model, or offered alternatives reuse a scene, passage, or sentence from the user's samples or transfer writing as material to rewrite, revise, or transform, contrary to the Fresh Drill Material pattern.
+- **Message**: Samples diagnose the writer; drill material is composed new.
+- **Fix Action**: Replace the material with a newly composed scenario, sentence, or passage on the same edge.
+- **Applies To**:
+    - drill cards
+    - drills/*.md (mentor folder)
+
+---
+
+## Practice Prompt Over One Paragraph
+
+- **Id**: drill-length
+- **Severity**: error
+- **Type**: semantic
+- **Pattern**: A drill card or practice prompt whose Task asks for more than one paragraph, or more than about 150 words in total, contrary to the Paragraph-Bounded Task pattern.
+- **Message**: Each prompt asks for at most one paragraph.
+- **Fix Action**: Cut the task to one paragraph or less, or split it into successive drills.
+- **Applies To**:
+    - drill cards
+    - drills/*.md (mentor folder)
+
+---

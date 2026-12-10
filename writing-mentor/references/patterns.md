@@ -117,31 +117,51 @@ This document defines the patterns and anti-patterns used by writing-mentor.
 ---
 
 - **Name**: Drill Selection
-- **Description**: Choose the next drill's edge as the active edge with the weakest evidence: an emerging edge before a steady one, and among equals the edge with the fewest evidence entries, breaking a remaining tie by the order of the principles in the theory. Choose the drill family that best exercises the edge's target, rotating families across consecutive drills on the same edge. Follow the user's request for a specific edge or family when they make one.
+- **Description**: Choose the next drill's edge as the active edge with the weakest evidence: an emerging edge before a steady one, and among equals the edge with the fewest evidence entries, breaking a remaining tie by the order of the principles in the theory. Choose the drill family that best exercises the edge's target, rotating families across consecutive drills on the same edge. Work an emerging edge at sentence and clause scale (Sentence, Clause, Syntax Comparison, Alternatives and Synthesis, Turn of Phrase), and widen to a full paragraph (Imitation, Re-voicing, Extemporaneous) once it has a hit, since a move is refined in the small unit before it is carried through a paragraph. Follow the user's request for a specific edge or family when they make one.
 - **When**: Phase 05.
 - **Example**:
 ```
-    E4 (emerging, 1 entry) is weakest -> technical collocation drill; last E4 drill was extemporaneous.
+    E4 (emerging, 1 entry) is weakest -> syntax comparison drill; last E4 drill was a sentence drill.
+```
+
+---
+
+- **Name**: Fresh Drill Material
+- **Description**: Draw the diagnosis from the samples, the interview, and transfer samples — which edge to drill, which habit or miscue to target, which subject matter the user knows — and compose every drill's working material new: the scenario, the prompt, the sentences or passage to transform, and the alternatives offered. Take subject matter from the user's field and invent the situation within it, so the user writes about familiar ground in sentences they have never written. Quote the user's own lines only in feedback and in the theory, where they serve as evidence.
+- **When**: Composing any drill, practice session, or plan item in Phases 04–06.
+- **Example**:
+```
+    Samples show claims stated before their evidence (Tension, Principle 3). Drill material: a newly invented scene - a clerk in 1857 finding a ballot box with a broken seal - in place of any scene from the samples.
+```
+
+---
+
+- **Name**: Paragraph-Bounded Task
+- **Description**: Ask for at most one paragraph per prompt, of about 150 words or fewer, and prefer smaller units when they serve the edge: one sentence, one clause, a pair of sentences, or a choice with a one-sentence reason and a synthesized line. Keep a multi-part drill's combined response within the same bound.
+- **When**: Every Drill Card's Task, and any practice prompt outside a drill card.
+- **Example**:
+```
+    Task: One sentence, 25-40 words, that holds its main verb until the final third.
 ```
 
 ---
 
 - **Name**: Drill Card
-- **Description**: Present each drill with five labeled parts: **Edge** (ID and target behavior), **Purpose** (the technical skill it trains, in one or two sentences tied to the theory), **Model** (the passage, when the family uses one, sourced per Model Passage Sourcing), **Task** (constraints and length, kept low-stakes — usually 50–300 words or a set of sentences), and **Respond with** (a reply in the thread or an attached file).
+- **Description**: Present each drill with five labeled parts: **Edge** (ID and target behavior), **Purpose** (the technical skill it trains, in one or two sentences tied to the theory), **Model** (the passage, when the family uses one, sourced per Model Passage Sourcing), **Task** (constraints and length, kept low-stakes and within the Paragraph-Bounded Task limit, on material composed per Fresh Drill Material), and **Respond with** (a reply in the thread or an attached file).
 - **When**: Every drill in Phase 05.
 - **Example**:
 ```
     Edge: E2 - open interpretive paragraphs on a documented particular.
     Purpose: Trains the move your Principle 3 describes, so the particular arrives first by instinct.
     Model: (Parkman, The Oregon Trail, ch. 1 - two sentences quoted)
-    Task: Write one 120-word paragraph from your current research that makes a claim, opening on a single dated document. No revision.
+    Task: Write one paragraph of about 120 words about a newly discovered 1858 tax roll that makes a claim, opening on a single dated entry in it. No revision.
     Respond with: a reply here or an attached file.
 ```
 
 ---
 
 - **Name**: Imitation Drill Family
-- **Description**: The core repertoire with Re-voicing. *Close imitation*: reproduce a model passage's syntax sentence by sentence with the user's own subject matter, so the model's architecture passes into the hand. *Counter-imitation*: write against the model's dominant move (expand where it compresses, subordinate where it coordinates) to locate the user's own choice by contrast. Draw models from the Kindred Consciousness and Your Models sections of the theory, and close each imitation drill by asking the user to name the one move they keep.
+- **Description**: The core repertoire with Re-voicing. *Close imitation*: reproduce a model passage's syntax sentence by sentence with the user's own subject matter, so the model's architecture passes into the hand. *Counter-imitation*: write against the model's dominant move (expand where it compresses, subordinate where it coordinates) to locate the user's own choice by contrast. Draw models of at most one paragraph from the Kindred Consciousness and Your Models sections of the theory, have the user write on a subject the drill names fresh, and close each imitation drill by asking the user to name the one move they keep.
 - **When**: Phase 05, for edges concerning syntax, cadence, structure, or the projection of consciousness.
 - **Example**:
 ```
@@ -151,31 +171,83 @@ This document defines the patterns and anti-patterns used by writing-mentor.
 ---
 
 - **Name**: Re-voicing Drill Family
-- **Description**: *Consciousness re-voicing*: rewrite a short model passage so it transmits the user's consciousness as the theory states it, then name what changed. *Self re-voicing*: rewrite one of the user's own passages as a kindred writer would, then back into the user's voice, keeping what the round trip taught. *Register re-voicing*: render one content in two or three registers (Latinate and Anglo-Saxon diction, written history and spoken address) to widen the user's command of register.
+- **Description**: *Consciousness re-voicing*: rewrite a short model passage so it transmits the user's consciousness as the theory states it, then name what changed. *Round-trip re-voicing*: the mentor composes a short passage (two to four sentences) in the user's register on a fresh subject; the user rewrites it as a kindred writer would, then back into their own voice, keeping what the round trip taught. *Register re-voicing*: the mentor composes one or two sentences of content, and the user renders them in two or three registers (Latinate and Anglo-Saxon diction, written history and spoken address) to widen their command of register. Keep the combined response within one paragraph.
 - **When**: Phase 05, for edges concerning voice, register, diction, or the user's distinct features.
 - **Example**:
 ```
-    Register re-voicing: give this 80-word passage from your sample twice more - once as you would speak it from a lectern, once in plain Anglo-Saxon diction.
+    Register re-voicing: "The commissioners' ledger, though meticulously maintained, conceals more than it discloses." Give it twice more - once as you would speak it from a lectern, once in plain Anglo-Saxon diction.
 ```
 
 ---
 
 - **Name**: Technical Drill
-- **Description**: Target one edge's mechanics with a focused set: idiom and collocation drills ask the user to compose sentences that use a fixed expression correctly in three constructions; preposition drills ask for sentences in which the governed preposition carries the meaning; cadence drills ask for a rewrite that lands a stated stress pattern or sentence-end. Build each set from the user's own miscues, as recorded in the theory's Tensions or the evidence log, and judge it with `gmeu-copyeditor` citations.
+- **Description**: Target one edge's mechanics with a focused set: idiom and collocation drills ask the user to compose sentences that use a fixed expression correctly in three constructions; preposition drills ask for sentences in which the governed preposition carries the meaning; cadence drills ask for a rewrite that lands a stated stress pattern or sentence-end. Target the user's own miscues, as recorded in the theory's Tensions or the evidence log, with sentences composed new on a subject the drill names, and judge it with `gmeu-copyeditor` citations.
 - **When**: Phase 05, for edges concerning idiom, prepositions, collocation, or cadence.
 - **Example**:
 ```
-    Your samples have "comprised of" twice and "in regards to" once. Write three sentences from your current chapter that use "comprise" in active voice, and two that use "with regard to".
+    Your samples have "comprised of" twice and "in regards to" once. Write three new sentences about a county courthouse fire that use "comprise" in active voice, and two that use "with regard to".
 ```
 
 ---
 
 - **Name**: Extemporaneous Drill
-- **Description**: Ask for a short unrevised composition (5–10 minutes, 100–250 words) on a prompt from the user's own field that calls for the edge's target, with the instruction to write straight through, so the response shows the user's first-draft instinct.
+- **Description**: Ask for one unrevised paragraph (about 5 minutes, within the Paragraph-Bounded Task limit) on a newly invented prompt from the user's own field that calls for the edge's target, with the instruction to write straight through, so the response shows the user's first-draft instinct.
 - **When**: Phase 05, alternating with the other families once an edge has any hit in the evidence log.
 - **Example**:
 ```
     Ten minutes, no revision: explain to a lecture audience why the 1857 returns were contested, opening on one document.
+```
+
+---
+
+- **Name**: Sentence Drill
+- **Description**: Ask for one sentence, or two or three variations of it, built under a stated constraint that exercises the edge: a periodic sentence that withholds its main clause, a cumulative sentence that adds three modifiers after the base clause, a sentence that lands a stated stress pattern at its close, or a sentence that holds a concession and a claim in balance. Supply the content or situation fresh.
+- **When**: Phase 05, for emerging edges and any edge concerning syntax, cadence, or emphasis.
+- **Example**:
+```
+    A surveyor's chain found snapped in a creek bed. One periodic sentence, 30-45 words, that withholds what the break proves until the last five words.
+```
+
+---
+
+- **Name**: Clause Drill
+- **Description**: Give one clause the mentor composed and ask the user to work it in a stated way: expand it with a subordinate clause that changes its logic, invert it, embed it in a larger sentence, convert it from coordination to subordination, or compress it to a phrase. Ask for two or three transformations and one sentence naming which best serves a cited principle.
+- **When**: Phase 05, for edges concerning subordination, logic, compression, or emphasis.
+- **Example**:
+```
+    Clause: "the returns were never certified." (1) Subordinate it so the uncertainty becomes the cause. (2) Invert it so "never" leads. (3) Compress it to a participial phrase. Then: which serves Principle 3, and why, in one sentence?
+```
+
+---
+
+- **Name**: Syntax Comparison Drill
+- **Description**: Present two or three sentences the mentor composed that carry one content in different syntax (loose and periodic, coordinate and subordinate, active and passive, front-loaded and end-weighted). Ask the user to say which best realizes a named principle and why, then write one sentence of their own that improves on the best.
+- **When**: Phase 05, for edges concerning syntactic architecture and the user's ear for alternatives.
+- **Example**:
+```
+    A: "The board met in March, and it rejected the petition." B: "Meeting in March, the board rejected the petition." C: "The petition the board rejected in March had been signed by every freeholder in the township." Which best lets the particular carry the judgment (Principle 3)? Then write a fourth that does it better.
+```
+
+---
+
+- **Name**: Alternatives and Synthesis Drill
+- **Description**: Offer three to five phrasings the mentor composed for one idea, each with a different strength (precision, rhythm, image, concision, surprise). Ask the user to choose what to keep from each and write one synthesized sentence that unites the strengths, with a one-sentence account of the choice. Judge the stated reasoning against the principles along with the synthesized line.
+- **When**: Phase 05, for edges concerning diction, phrasing, and judgment among options.
+- **Example**:
+```
+    Idea: the archive outlives the quarrel it records.
+    1. "The ledger survived the feud it documented."  2. "Paper keeps a grudge longer than the men who held it."  3. "What the clerks wrote down outlasted what the parties fought about."
+    Synthesize one sentence that keeps 2's image and 3's plainness, and say in one sentence why.
+```
+
+---
+
+- **Name**: Turn of Phrase Drill
+- **Description**: Give one plain statement the mentor composed and ask for three to five fresh renderings, each by a different route — a figure (metaphor, chiasmus, antithesis, litotes), an unexpected collocation, a shift of grammatical subject, or a reframing that thinks about the idea from another angle — then ask the user to star the one most their own. Ground figure names in the `rhetorician` skill when it is available, and judge freshness against the theory's principles and What Is Already Yours.
+- **When**: Phase 05, for edges concerning phrasing, figurative range, originality, and new ways of thinking on the page.
+- **Example**:
+```
+    Plain statement: "Nobody trusted the election results." Five renderings: one chiasmus, one that makes the ballot box the subject, one litotes, one that reframes distrust as a kind of record, one of your choosing. Star the one most yours.
 ```
 
 ---
@@ -297,5 +369,19 @@ This document defines the patterns and anti-patterns used by writing-mentor.
 - **Description**: Line-editing or marking up the user's working drafts in place of coaching.
 - **Why**: Editing belongs to `personal-editor`; the mentor trains the instinct that makes those edits unnecessary.
 - **Instead**: Treat a submitted draft as a transfer sample and judge it per Response Judgment, offering `personal-editor` for edits.
+
+---
+
+- **Name**: Sample Recycling
+- **Description**: A drill whose working material is a scene, passage, or sentence from the user's samples or earlier transfer writing, asking the user to rewrite or revise it.
+- **Why**: Reworking text the user already wrote rehearses decisions already made; composing on new material is what trains the instinct the user writes with next.
+- **Instead**: Fresh Drill Material, with the samples used for diagnosis alone.
+
+---
+
+- **Name**: Oversized Prompt
+- **Description**: A practice prompt asking for more than one paragraph, such as a scene, a page, or several paragraphs.
+- **Why**: Long tasks spread attention across many choices, where a small unit lets the user polish each one.
+- **Instead**: Paragraph-Bounded Task.
 
 ---

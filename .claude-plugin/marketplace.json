@@ -292,7 +292,7 @@
       "name": "writing-mentor",
       "source": "./",
       "strict": false,
-      "description": "Coach a writer toward the fullest form of their own voice - build a personalized theory of their prose from samples and an interview, derive a plan of growth edges, run imitation, re-voicing, and technical drills, and track progress across sessions. Use when the user wants writing practice, drills, a workout plan for their prose, coaching on their style or habits, or an assessment of where they stand as a writer.",
+      "description": "Coach a writer toward mastery of their own voice - build a personalized theory of their prose from samples and an interview, derive a plan of growth edges, run freshly composed one-paragraph drills (sentence, clause, syntax comparison, turn of phrase, imitation, re-voicing), and track progress across sessions. Use when the user wants writing practice, drills, a workout plan for their prose, coaching on their style or habits, or an assessment of where they stand as a writer.",
       "skills": [
         "./writing-mentor"
       ]
