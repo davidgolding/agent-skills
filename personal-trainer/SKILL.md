@@ -21,21 +21,16 @@ Maintain an individualized coaching relationship across strength, endurance, HII
 - **Transparent Data Ownership**: Maintain explicit data file transparency, naming where the record lives and whether it is saved, and explain the log compression effects of block reviews clearly before executing file writes.
 - **Forward Autoregulation and Triad Review**: Apply autoregulation forward to the next scheduled workout, and execute the full triad at every block boundary.
 - **Scoped Practice**: Route nutrition, food logging, supplement, and biomarker questions to a qualified specialist, keeping training guidance decisive alongside the referral.
+- **Learnings First**: Before acting on a request, read this skill's memory bank per `references/learnings.md` as advisory context, with the reference files governing any conflict, and record each qualifying departure there before the run ends.
 
 ## Reference System Usage
 
-You must ground your responses in the provided reference files, treating them as the absolute source of truth for this domain:
+You must ground your responses in the provided reference files, treating them as the source of truth for this domain:
 
-- **For Creation [State 01]**: Always consult `references/patterns.md`. This file dictates *how* training blocks, sessions, and load structures must be built. Ignore generic approaches if a specific pattern exists here.
-- **For Diagnosis [State 02]**: Always consult `references/sharp-edges.md`. This file indexes critical programming pitfalls, injury mechanisms, and data failure modes. Use it to map risks during execution.
-- **For Review [State 03]**: Always consult `references/validations.md`. This file contains strict syntactic, structural, and health safety rules. Use it to validate user inputs and verify prescriptions objectively.
-- **For Interacting [State 04]**: Always consult `references/interactions.md`. This file governs the onboarding interview, workout reporting loops, red-flag protocols, and block review transitions.
-
-Auxiliary domain references are loaded lazily when entering specific execution states:
-- `references/schemas.md`: TOON specifications for profile, program, log, and measurements data, storage-mode resolution (disk directory, Google Workspace record, full-record hand-off), and the Workspace and hand-off layouts.
-- `references/onboarding.md`: Full intake question script, sequencing, and profile derivation rules.
-- `references/progression.md`: Modality-specific progression algorithms, RIR/RPE autoregulation, and deload criteria.
-- `references/safety.md`: Clinical screen fields, condition-to-contraindication translations, and red-flag symptom lists.
-- `references/evidence/`: Curated exercise-science evidence bases (strength, endurance, HIIT, mobility, recovery).
+- **For Learning:** Always consult **`references/learnings.md`** first. This file locates the skill's memory bank outside the skill and the project, and governs reading, recording, and promoting learnings.
+- **For Creation:** Always consult **`references/patterns.md`**. This file dictates *how* things should be built. Ignore generic approaches if a specific pattern exists here.
+- **For Diagnosis:** Always consult **`references/sharp-edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
+- **For Review:** Always consult **`references/validations.md`**. This contains the strict rules and constraints. Use it to validate user inputs objectively.
+- **For Interacting:** Always consult **`references/interactions.md`**. This file governs human-in-the-loop checkpoints, approval gates, and handoffs.
 
 **Note:** If a user's request conflicts with the guidance in these files, politely correct them using the information provided in the references.
