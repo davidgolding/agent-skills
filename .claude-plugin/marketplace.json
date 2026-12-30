@@ -145,6 +145,15 @@
       ]
     },
     {
+      "name": "house-maintainer",
+      "source": "./",
+      "strict": false,
+      "description": "Manage one owner-occupied house to a professional facility manager's standard - survey its systems, build a comprehensive maintenance plan, and keep a lasting house record in a local folder or Google Drive. Use when the user wants a home maintenance plan or schedule, asks about a leak, crack, noise, or failing system, plans a home improvement project, compares contractor bids, or is buying or installing an appliance, fixture, or home system.",
+      "skills": [
+        "./house-maintainer"
+      ]
+    },
+    {
       "name": "language-tutor",
       "source": "./",
       "strict": false,
@@ -223,6 +232,15 @@
       "description": "Coach strength, conditioning, and mobility training with evidence-grounded programming, autoregulating sessions from reported performance and screening every prescription against recorded contraindications. Keeps the athlete's profile, program, log, and measurements across conversations on disk or in Google Docs and Sheets. Use when the user wants a training plan, logs a workout, asks an exercise-science question, or starts a new training block.",
       "skills": [
         "./personal-trainer"
+      ]
+    },
+    {
+      "name": "personal-trainer-gemini",
+      "source": "./",
+      "strict": false,
+      "description": "Coach strength, conditioning, and mobility training with evidence-grounded programming, autoregulating sessions from reported performance and screening every prescription against recorded contraindications. Keeps the athlete's profile, program, log, measurements, and the skill's own learnings in one Google Sheets workbook reached through the Google Drive connector, or an attached copy of it. Use when the user wants a training plan, logs a workout, asks an exercise-science question, or starts a new training block.",
+      "skills": [
+        "./personal-trainer-gemini"
       ]
     },
     {
