@@ -34,6 +34,7 @@ Then install any skill:
 /plugin install frontend-designer --marketplace davidgolding/agent-skills
 /plugin install german-practice --marketplace davidgolding/agent-skills
 /plugin install gmeu-copyeditor --marketplace davidgolding/agent-skills
+/plugin install house-maintainer --marketplace davidgolding/agent-skills
 /plugin install language-tutor --marketplace davidgolding/agent-skills
 /plugin install lit-review-compiler --marketplace davidgolding/agent-skills
 /plugin install meal-planner --marketplace davidgolding/agent-skills
@@ -43,6 +44,7 @@ Then install any skill:
 /plugin install obsidian-navigator --marketplace davidgolding/agent-skills
 /plugin install personal-editor --marketplace davidgolding/agent-skills
 /plugin install personal-trainer --marketplace davidgolding/agent-skills
+/plugin install personal-trainer-gemini --marketplace davidgolding/agent-skills
 /plugin install process-architect --marketplace davidgolding/agent-skills
 /plugin install prose-fingerprinter --marketplace davidgolding/agent-skills
 /plugin install reading-interlocutor --marketplace davidgolding/agent-skills
