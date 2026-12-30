@@ -367,3 +367,21 @@ This document defines the sharp edges used by skill-creator.
 - **Symptoms**:
     - Memory banks from two skills use different keys or statuses.
 - **Detection Pattern**: A `references/learnings.md` or `scripts/locate-learnings.sh` whose text differs from skill-creator's copy beyond the two name slots.
+
+---
+
+## Web Host Script Refusal
+
+- **Id**: web-host-script-refusal
+- **Summary**: A skill with the Learning layer refuses to run on a web chat host because its learnings steps lead to a shell script.
+- **Severity**: high
+- **Situation**: A user loads a skill into gemini.google.com, the agent reads the Storage steps in `references/learnings.md`, reaches the script fallback, and declines the whole skill as script execution its host forbids.
+- **Why**: Storage assumes a shell and a lasting filesystem, and a web host's safety checks treat an instruction to run a script as grounds to refuse, so the skill never reaches its own work.
+- **Solution**:
+    - Keep the Host Check ahead of Storage in `templates/learnings-template.md`, so a web host takes Web Storage before reading any shell command.
+    - Keep every mention of running `scripts/locate-learnings.sh` scoped to a coding harness.
+    - When a web host still refuses after the Host Check, move the script command out of `references/learnings.md` into the skill's `Cleared Bundled File: scripts/` pattern and cite it from Storage step 6.
+- **Symptoms**:
+    - The host reports that the skill executes scripts and is not allowed there.
+    - The skill works in a coding harness and fails on every web host.
+- **Detection Pattern**: A `references/learnings.md` that places a shell command before the Host Check, or a script instruction not scoped to a coding harness.

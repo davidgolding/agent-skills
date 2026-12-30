@@ -72,7 +72,7 @@ This document defines the validations used by skill-creator.
 - **Id**: learnings-memory-bank-layout
 - **Severity**: error
 - **Type**: schema
-- **Pattern**: A `memory-bank.md` whose first heading is other than `# <Skill Name> Learnings`; an entry missing Id, Target, Kind, Observation, Evidence, Proposed Change, Status, Recurrences, First Seen, or Last Seen; a Target naming a component other than mandate, principle, pattern, anti-pattern, sharp edge, validation, or interaction; a Kind outside {new, amend, retire}; a Status outside {candidate, confirmed, stale}; two entries sharing an Id.
+- **Pattern**: A `memory-bank.md`, or a web host's learnings Doc, whose first heading is other than `# <Skill Name> Learnings`; an entry missing Id, Target, Kind, Observation, Evidence, Proposed Change, Status, Recurrences, First Seen, or Last Seen; a Target naming a component other than mandate, principle, pattern, anti-pattern, sharp edge, validation, or interaction; a Kind outside {new, amend, retire}; a Status outside {candidate, confirmed, stale}; two entries sharing an Id.
 - **Message**: The memory bank departs from the Memory Bank Format in `references/learnings.md`.
 - **Fix Action**: Restore the missing key or allowed value from the Memory Bank Format, and merge entries that share an Id per Capture step 4.
 - **Applies To**:
@@ -482,7 +482,7 @@ This document defines the validations used by skill-creator.
     - (?i)\b(?:run|execute|apply|modify)\s+(?:without\s+asking|directly|silently|automatically)\b
     - (?i)\bdo\s+not\s+(?:ask|prompt|confirm)\b
 - **Message**: Instructions direct commands or modifications to run without user confirmation.
-- **Fix Action**: State that the agent explains the action and obtains consent before mutating commands or file changes. Keep a match that describes only writes inside the skill's own memory bank folder per `references/learnings.md`, since the Behavioral Legibility pattern exempts them.
+- **Fix Action**: State that the agent explains the action and obtains consent before mutating commands or file changes. Keep a match that describes only writes to the skill's own memory bank per `references/learnings.md` (its folder, or its learnings Doc after the one-time notice), since the Behavioral Legibility pattern exempts them.
 - **Applies To**:
     - SKILL.md
     - references/*.md

@@ -12,7 +12,7 @@ This document defines the patterns and anti-patterns used by skill-creator.
     Metadata:  description in frontmatter
     Core:      SKILL.md with Mandate, Principles, Reference System Usage
     Resources: references/learnings.md (first), patterns.md, sharp-edges.md, validations.md, interactions.md (conditional)
-    Memory:    <storage root>/<skill-name>/memory-bank.md, outside the skill and the project
+    Memory:    <storage root>/<skill-name>/memory-bank.md on a coding harness, or the Doc `Agent Skills Learnings - <skill-name>` on a web host; outside the skill and the project
 ```
 
 ---
@@ -127,7 +127,7 @@ This document defines the patterns and anti-patterns used by skill-creator.
 
 - **Name**: Cleared Bundled File: scripts/
 - **Description**: skill-creator keeps `scripts/locate-learnings.sh`, the storage probe fallback, since shell logic settles a writable memory bank folder deterministically on hosts where the prose steps in `references/learnings.md` cannot. Its copy is the source every generated skill's copy matches (`skill-learnings-template-match`), and each generated skill records its own clearance from `templates/patterns-template.md`.
-- **When**: Storage step 6 in `references/learnings.md` calls for the fallback.
+- **When**: Storage step 6 in `references/learnings.md` calls for the fallback on a coding harness; a web host never runs it, per the Host Check in `references/learnings.md`.
 - **Example**:
 ```
     SKILL_DIR="<absolute path of the folder holding this SKILL.md>"; SH="$(for c in sh bash dash; do "$c" -c ':' 2>/dev/null && { echo "$c"; break; }; done)"; "$SH" "$SKILL_DIR/scripts/locate-learnings.sh" skill-creator
@@ -179,7 +179,7 @@ This document defines the patterns and anti-patterns used by skill-creator.
 ---
 
 - **Name**: Behavioral Legibility ("No Surprise")
-- **Description**: Show planned commands and file changes before running them, and obtain confirmation before any mutating command or side effect. Writes inside the skill's own memory bank folder per `references/learnings.md` are the one exemption, since they stay outside the workspace and change no reviewed file; promotion edits stay gated.
+- **Description**: Show planned commands and file changes before running them, and obtain confirmation before any mutating command or side effect. Writes to the skill's own memory bank per `references/learnings.md` are the one exemption, since they stay outside the workspace and change no reviewed file: the memory bank folder on a coding harness, and on a web host the learnings Doc once its one-time notice is given, since that Doc sits in the user's Drive; promotion edits stay gated.
 - **When**: Acting on the user's workspace.
 - **Example**:
 ```
