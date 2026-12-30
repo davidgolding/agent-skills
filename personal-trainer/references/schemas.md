@@ -25,8 +25,8 @@ flowchart TB
   T -->|no| H[Full-record hand-off]
 ```
 
-1. **Identify the host.** A desktop, IDE, or CLI agent working in a real filesystem keeps files between conversations: use disk mode. A web chat interface (such as gemini.google.com, claude.ai, or chatgpt.com) runs skills in a sandbox that resets between conversations: use web mode, and ask no directory question, since a directory there cannot persist anything.
-2. **Announce the mode** in one line the first time the session touches the record — for example, "Your training record lives in the Google Doc and Sheet named below" or "No Workspace write access here, so I'll hand back your full record to save at the end of each update."
+1. **Identify the host.** Classify it per the Host Check in `references/learnings.md`, once per session: a coding harness uses disk mode, and a web host uses web mode and asks no directory question, since a directory there cannot persist anything.
+2. **Announce the mode** in one line the first time the session touches the record — for example, "Your training record lives in the Google Doc and Sheet named below" or "No Workspace write access here, so I'll hand back your full record to save at the end of each update." In Workspace mode, when the run also creates the learnings Doc, name it in the same announcement, which gives the one-time notice in Web Storage step 3 of `references/learnings.md`.
 3. **Disk mode** follows Directory Resolution below, unchanged from earlier versions of this skill.
 4. **Web mode** reads the Workspace record (below) through the platform's Google Workspace connector. When a write-capable connector is present, it is Workspace mode; when the record cannot be written, every write point produces the full-record hand-off (below) in its place.
 
