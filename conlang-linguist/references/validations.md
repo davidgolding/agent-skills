@@ -9,7 +9,7 @@ This document defines the validations used by conlang-linguist.
 - **Id**: engine-check-passes
 - **Severity**: error
 - **Type**: semantic
-- **Pattern**: Run `python3 scripts/soundchange.py check <workspace>`; it must exit 0 with no errors.
+- **Pattern**: The engine's `check` command, run on the workspace per the Cleared Bundled File: scripts/soundchange.py pattern, exits nonzero or reports an error.
 - **Message**: Workspace inputs are inconsistent (unparseable rule, unknown class, event with no motivation, loan with no source, dangling corpus reference, or an event before its entry stage)
 - **Fix Action**: Correct the named input file and line, rerun check, then compile
 - **Applies To**:
@@ -25,7 +25,7 @@ This document defines the validations used by conlang-linguist.
 - **Id**: every-law-documented
 - **Severity**: error
 - **Type**: semantic
-- **Pattern**: Every rule ID in `<Language> Cascade.md` appears in `<Language> Phonology.md` with a philological statement, its conditioning, its chronological relationship to neighboring laws, and at least one attested parallel.
+- **Pattern**: A rule ID in `<Language> Cascade.md` that is absent from `<Language> Phonology.md`, or present there without a philological statement, its conditioning, its chronological relationship to neighboring laws, or an attested parallel.
 - **Message**: A sound law exists in the engine without a philological justification
 - **Fix Action**: Add the law to <Language> Phonology.md under the same ID, with its environment, chronology, and a comparandum
 - **Applies To**:
@@ -39,7 +39,7 @@ This document defines the validations used by conlang-linguist.
 - **Id**: compiled-forms-only
 - **Severity**: error
 - **Type**: semantic
-- **Pattern**: Every daughter-stage form quoted in section prose, paradigm tables, or responses matches the current `<Language> Compiled Lexicon.md` or `trace` output.
+- **Pattern**: A daughter-stage form quoted in section prose, a paradigm table, or a response that differs from the current `<Language> Compiled Lexicon.md` or `trace` output.
 - **Message**: A surface form was written by hand and doesn't follow from the cascade
 - **Fix Action**: Replace it with the compiled form, or change the etymon, law, or event that should produce the intended form, and recompile
 - **Applies To**:
@@ -56,9 +56,9 @@ This document defines the validations used by conlang-linguist.
 - **Id**: errata-after-changed-forms
 - **Severity**: error
 - **Type**: semantic
-- **Pattern**: When a compile reports changed forms (`<Language> Compiled Changes.md` exists), `<Language> Errata.md` has a dated entry for that revision with the changed state, the reason, and the changed forms.
+- **Pattern**: `<Language> Compiled Changes.md` exists while `<Language> Errata.md` lacks a dated entry for that revision, or its entry omits the changed state, the reason, or the changed forms.
 - **Message**: The cascade or lexicon changed without an errata record
-- **Fix Action**: Write the errata entry using the format in references/workspace.md, drawing the form list from <Language> Compiled Changes.md, before compiling again
+- **Fix Action**: Write the entry per the Errata Entry pattern before compiling again
 - **Applies To**:
     - <Language> Errata.md
 
@@ -69,7 +69,7 @@ This document defines the validations used by conlang-linguist.
 - **Id**: compiled-files-untouched
 - **Severity**: error
 - **Type**: semantic
-- **Pattern**: `<Language> Compiled *.md` files are written only by `soundchange.py compile`.
+- **Pattern**: A `<Language> Compiled *.md` file changed by anything other than the engine's `compile` command.
 - **Message**: Compiled output was edited by hand and will be overwritten or contradicted on the next compile
 - **Fix Action**: Discard the manual edit, make the change in the engine inputs, and recompile
 - **Applies To**:
@@ -129,7 +129,7 @@ This document defines the validations used by conlang-linguist.
 - **Id**: unmarked-uncertain-comparanda
 - **Severity**: warning
 - **Type**: semantic
-- **Pattern**: Every cited attested form is either a canonical, textbook example of the development or carries a `[verify]` marker.
+- **Pattern**: A cited attested form that is neither a canonical, textbook example of the development nor marked `[verify]`.
 - **Message**: An attested parallel is asserted without the confidence to stand behind it
 - **Fix Action**: Replace it with a canonical example, or append [verify] to the form
 - **Applies To**:
@@ -142,7 +142,7 @@ This document defines the validations used by conlang-linguist.
 - **Id**: loan-entry-stage-consistent
 - **Severity**: error
 - **Type**: semantic
-- **Pattern**: Every lexicon row whose stratum is not `inherited` has an entry stage within the contact period that <Language> Premise.md assigns to its donor language, and a donor form appropriate to that date.
+- **Pattern**: A `loan` or other borrowed lexicon row whose entry stage falls outside the contact period that <Language> Premise.md assigns to its donor language, or whose donor form is wrong for that date.
 - **Message**: A loan's entry stage or donor form is anachronistic for the recorded contact history
 - **Fix Action**: Correct the entry stage or donor form, or amend <Language> Premise.md (with an errata entry) if the contact history itself was wrong
 - **Applies To**:
@@ -156,7 +156,7 @@ This document defines the validations used by conlang-linguist.
 - **Id**: depth-target-met
 - **Severity**: warning
 - **Type**: semantic
-- **Pattern**: A section reported as reaching a depth level meets the count in references/workspace.md, counting only items with a historical source, a worked derivation or example, and an attested parallel.
+- **Pattern**: A section is reported at a depth level whose target in the Depth Accounting pattern it falls short of once only worked items are counted.
 - **Message**: The section is reported at a depth level it doesn't meet with worked items
 - **Fix Action**: Report the honest count against the target and continue in batches until it is met
 - **Applies To**:
@@ -169,7 +169,7 @@ This document defines the validations used by conlang-linguist.
 - **Id**: flat-markdown-language-folder
 - **Severity**: error
 - **Type**: semantic
-- **Pattern**: A language folder contains only `.md` files, no subfolders, and every file is named `<Language> <Section>.md` with the same Title Case language prefix; `soundchange.py check` reports no subfolder, non-Markdown, or missing-prefix warnings.
+- **Pattern**: A language folder that departs from the Language Workspace Layout pattern, shown by a subfolder, non-Markdown, or missing-prefix warning from `check`.
 - **Message**: The language folder has a subfolder, a non-Markdown file, or a file name that isn't unique across the project
 - **Fix Action**: Fold the content into the matching section file (as a `##` subsection or an additional table) and remove the subfolder or file, or rename the file with the language prefix, with the user's confirmation
 - **Applies To**:

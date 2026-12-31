@@ -12,7 +12,7 @@ This document defines the sharp edges used by conlang-linguist.
 - **Situation**: While writing a paradigm table or a corpus sentence, the agent types a surface form it expects, or tweaks a compiled form that "looks wrong," instead of changing the etymon, a law, or an event.
 - **Why**: Exceptionless regularity is the skill's core guarantee. A hand-written form is an exception with no cause, and it will disagree with the next recompile.
 - **Solution**:
-    - Write only etyma, laws, and events; obtain every surface form from `soundchange.py compile` or `trace`.
+    - Write only etyma, laws, and events; obtain every surface form from `compile` or `trace`.
     - If a compiled form seems wrong, diagnose which input is wrong (conditioning, ordering, etymon, or a missing event) and fix that input.
 - **Symptoms**:
     - A form in `<Language> Grammar.md` or `<Language> Syntax.md` differs from the same entry in `<Language> Compiled Lexicon.md`.
@@ -65,7 +65,7 @@ This document defines the sharp edges used by conlang-linguist.
 - **Situation**: Syncope is placed before palatalization without noticing that it creates new velar-plus-front-vowel sequences, or removes them.
 - **Why**: Relative chronology is the explanatory core of a cascade. Unexamined interactions produce reflexes the agent then can't justify.
 - **Solution**:
-    - Before inserting or moving a law, use `apply` to test representative forms at both positions.
+    - Before inserting or moving a law, compare its effect at both positions per the Revision Preview pattern.
     - State the resulting feeding, bleeding, counterfeeding, or counterbleeding relationship in `<Language> Phonology.md`.
 - **Symptoms**:
     - `compile` reports many unexpected changed forms after a small edit.
@@ -133,7 +133,7 @@ This document defines the sharp edges used by conlang-linguist.
 - **Why**: Consistency across sessions depends on every quoted form coming from the current compile.
 - **Solution**:
     - Compile immediately after any edit to cascade, lexicon, events, or corpus, and before writing prose that quotes forms.
-    - When a compile reports changes, write the errata entry before anything else.
+    - When a compile reports changes, log them at once per the Errata Entry pattern.
 - **Symptoms**:
     - `<Language> Compiled Changes.md` exists but has no matching errata entry.
     - Quoted forms that `trace` doesn't reproduce.
@@ -166,7 +166,7 @@ This document defines the sharp edges used by conlang-linguist.
 - **Situation**: During a critique the agent decides a law is misordered and rewrites the cascade and recompiles in the same step.
 - **Why**: A revision can change thousands of forms. The user must be able to predict and approve that before it happens.
 - **Solution**:
-    - Propose the revision, with a sample of the forms `apply` shows will move, and wait for confirmation.
+    - Propose the revision per Interaction Rule 1, with the moved forms gathered per the Revision Preview pattern.
     - After confirmation, edit, compile, and log in errata.
 - **Symptoms**:
     - Errata entries the user didn't approve.

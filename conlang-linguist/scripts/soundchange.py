@@ -20,7 +20,7 @@ Commands:
     trace   <workspace> <entry-id>...       show the step-by-step derivation
     apply   <workspace> <form> [--from N]   run an ad hoc form through the cascade
 
-See references/engine.md for the cascade notation.
+See the Cascade Notation pattern in references/patterns.md.
 """
 
 import argparse
